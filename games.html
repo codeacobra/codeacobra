@@ -6,18 +6,18 @@
 <title>Codeacobra Games</title>
 <meta name="description" content="Car Jam: Jam Town. A cozy parking puzzle with a town and pets, by codeacobra games. Coming soon to Google Play.">
 <meta property="og:type" content="website"><meta property="og:title" content="Car Jam: Jam Town"><meta property="og:description" content="A cozy parking puzzle with a town and pets. Coming soon to Google Play."><meta property="og:url" content="https://codeacobra.com/games.html">
-<meta property="og:image" content="https://codeacobra.com/assets/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://codeacobra.com/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#050208">
-<link rel="icon" type="image/png" href="assets/cc-mark-purple.png">
-<link rel="preload" as="font" type="font/woff2" href="assets/jam/fredoka-700.woff2" crossorigin>
+<link rel="icon" type="image/png" href="cc-mark-purple.png">
+<link rel="preload" as="font" type="font/woff2" href="fredoka-700.woff2" crossorigin>
 <style>
 /* VOICE: a dark studio that opens into a toy town. Few words.
    IDEA: the neon void is only the garage door; a toy car drives in and the game world opens around it
    PICTURE: the real pets, cars and buildings of Car Jam: Jam Town
    COLOUR+TYPE: purple on black first, then the game's sky, grass, toy letters and Fredoka
    LAYOUT: pinned scenes: neon to town, parking lot, pets, a drive through five worlds, night */
-@font-face{font-family:Fredoka;font-weight:600;src:url(assets/jam/fredoka-600.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Fredoka;font-weight:700;src:url(assets/jam/fredoka-700.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fredoka;font-weight:600;src:url(fredoka-600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fredoka;font-weight:700;src:url(fredoka-700.woff2) format("woff2");font-display:swap}
 :root{--p:#8B2EFF;--p2:#B86BFF;--k:#050208;--br:#7a4a22;--cr:#fff8e6;--gap:calc(100lvh - 100svh);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--k);color:#fff;font:600 18px/1.4 Fredoka,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -64,17 +64,27 @@ h1,h2,h3,p{margin:0}
 .nav{position:fixed;top:0;left:0;right:0;z-index:95;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(4vw,14px);pointer-events:none}
 .nav a{pointer-events:auto;text-decoration:none}
 .nav .bk{display:flex;align-items:center;gap:10px;min-height:46px;font-weight:700;font-size:16px;color:var(--p2);transition:color .4s}
-.nav .bk::before{content:"";width:38px;height:40px;background:currentColor;-webkit-mask:url(assets/cc-mark-black.png) center/contain no-repeat;mask:url(assets/cc-mark-black.png) center/contain no-repeat}
+.nav .bk::before{content:"";width:38px;height:40px;background:currentColor;-webkit-mask:url(cc-mark-black.png) center/contain no-repeat;mask:url(cc-mark-black.png) center/contain no-repeat}
 .nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:3px 6px;border-radius:999px;font-weight:700;font-size:16px;transition:background .4s,color .4s,box-shadow .4s}
 .nav li a{display:block;padding:11px 11px}
 .nav.jam .bk{color:var(--br)}.nav.nite .bk{color:var(--cr)}
 .nav.jam ul{background:var(--cr);color:var(--br);box-shadow:0 4px 0 rgba(122,74,34,.35)}
+.nav .rt{display:flex;align-items:center;gap:8px}
+#snd{all:unset;box-sizing:border-box;pointer-events:auto;position:relative;flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#fff;-webkit-tap-highlight-color:transparent;transition:background .4s,color .4s,box-shadow .4s}
+#snd svg{width:25px;height:25px}#snd:focus-visible{outline:4px solid #ffd23a}
+#snd .w{opacity:0}#snd .x{opacity:1}#snd[aria-pressed=true] .w{opacity:1}#snd[aria-pressed=true] .x{opacity:0}
+.nav.jam #snd{background:var(--cr);color:var(--br);box-shadow:0 4px 0 rgba(122,74,34,.35)}
+.nav.jam #snd[aria-pressed=true]{background:#ffd23a}
+#snd.ask{animation:ask 1s ease-in-out 5}
+@keyframes ask{0%,60%,100%{transform:none}15%{transform:scale(1.18) rotate(-10deg)}30%{transform:scale(1.18) rotate(10deg)}45%{transform:scale(1.1) rotate(-5deg)}}
+#snd em{position:absolute;right:0;top:56px;padding:7px 15px 9px;border-radius:14px;background:#ffd23a;color:var(--br);font:700 16px/1.1 Fredoka,sans-serif;white-space:nowrap;box-shadow:0 4px 0 rgba(122,74,34,.35);opacity:0;transform:translateY(-10px) scale(.7);transform-origin:90% 0;transition:.3s cubic-bezier(.3,1.7,.5,1);pointer-events:none}
+#snd.ask em{opacity:1;transform:none}
 @media(max-width:560px){.nav .bk span{display:none}.nav ul{font-size:15px}.nav li a{padding:12px 9px}}
 </style>
-<div id="arrive" aria-hidden="true"><img src="assets/cc-mark-purple.png" alt="" width="800" height="849"></div>
+<div id="arrive" aria-hidden="true"><img src="cc-mark-purple.png" alt="" width="800" height="849"></div>
 <nav class="nav" id="nav" aria-label="Games">
   <a class="bk" href="index.html" aria-label="Back to codeacobra"><span>codeacobra</span></a>
-  <ul><li><a href="#jam">Car Jam</a></li><li><a href="#pets">Pets</a></li><li><a href="#town">Town</a></li></ul>
+  <div class="rt"><ul><li><a href="#jam">Car Jam</a></li><li><a href="#pets">Pets</a></li><li><a href="#town">Town</a></li></ul><button id="snd" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z" fill="currentColor"/><path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="x" d="M17 10l4 4M21 10l-4 4"/></svg><em aria-hidden="true">Tap for music</em></button></div>
 </nav>
 
 <!-- ============ 1. NEON turns into JAM TOWN ============ -->
@@ -127,7 +137,7 @@ h1,h2,h3,p{margin:0}
   <div class="stage" id="st1">
     <div class="abs neon" id="neon">
       <canvas id="grid" aria-hidden="true"></canvas>
-      <div class="gl" id="gl"><img class="gw" src="assets/jam/logo-glow.webp" alt="codeacobra games" width="1700" height="932"><img class="g g1" src="assets/wordmark-games-purple.png" alt="" width="1400" height="632"><img class="g g2" src="assets/wordmark-games-white.png" alt="" width="1400" height="632"></div>
+      <div class="gl" id="gl"><img class="gw" src="logo-glow.webp" alt="codeacobra games" width="1700" height="932"><img class="g g1" src="wordmark-games-purple.png" alt="" width="1400" height="632"><img class="g g2" src="wordmark-games-white.png" alt="" width="1400" height="632"></div>
       <a class="dn" id="dn" href="#jam" aria-label="Scroll down">↓</a>
     </div>
     <div class="abs iris sky0" id="w0">
@@ -137,17 +147,17 @@ h1,h2,h3,p{margin:0}
       <div class="cl" data-k=".7" style="--w:clamp(100px,14vw,220px);--t:10s;left:78vw;top:44svh"><svg viewBox="0 0 200 90" aria-hidden="true"><path d="M30 84a28 28 0 0 1 2-56 40 40 0 0 1 74-10 32 32 0 0 1 50 18 25 25 0 0 1 12 48z" fill="#fff"/></svg></div>
       <div class="cl" data-k="1.1" style="--w:clamp(80px,10vw,160px);--t:14s;left:-3vw;top:50svh"><svg viewBox="0 0 200 90" aria-hidden="true"><path d="M30 84a28 28 0 0 1 2-56 40 40 0 0 1 74-10 32 32 0 0 1 50 18 25 25 0 0 1 12 48z" fill="#fff"/></svg></div>
       <div class="gr0"></div>
-      <div id="tw0" style="position:absolute;inset:0"><img class="tw0" src="assets/jam/w0.webp" width="2650" height="628" alt="" style=""></div>
+      <div id="tw0" style="position:absolute;inset:0"><img class="tw0" src="w0.webp" width="2650" height="628" alt="" style=""></div>
       <div class="road"><i id="rd0"></i></div>
       <div class="ttl" id="ttl">
-        <div class="pp" aria-hidden="true"><div class="pt " style="left:-3%;--h:.62;--d:.1s"><div class="bb"><img class="o" src="assets/jam/p_redp.webp" width="235" height="277" alt="" style=""><img class="z" src="assets/jam/p_redp_z.webp" width="235" height="277" alt="" style=""></div></div><div class="pt " style="left:16%;--h:.62;--d:.35s"><div class="bb"><img class="o" src="assets/jam/p_penguin.webp" width="179" height="280" alt="" style=""><img class="z" src="assets/jam/p_penguin_z.webp" width="179" height="280" alt="" style=""></div></div><div class="pt " style="left:33.5%;--h:.72;--d:.2s"><div class="bb"><img class="o" src="assets/jam/p_unicorn.webp" width="218" height="387" alt="" style=""><img class="z" src="assets/jam/p_unicorn_z.webp" width="218" height="387" alt="" style=""></div></div><div class="pt " style="left:62%;--h:.6;--d:.5s"><div class="bb"><img class="o" src="assets/jam/p_panda.webp" width="207" height="283" alt="" style=""><img class="z" src="assets/jam/p_panda_z.webp" width="207" height="283" alt="" style=""></div></div><div class="pt " style="left:80%;--h:.7;--d:.28s"><div class="bb"><img class="o" src="assets/jam/p_bunny.webp" width="207" height="364" alt="" style=""><img class="z" src="assets/jam/p_bunny_z.webp" width="207" height="364" alt="" style=""></div></div></div>
+        <div class="pp" aria-hidden="true"><div class="pt " style="left:-3%;--h:.62;--d:.1s"><div class="bb"><img class="o" src="p_redp.webp" width="235" height="277" alt="" style=""><img class="z" src="p_redp_z.webp" width="235" height="277" alt="" style=""></div></div><div class="pt " style="left:16%;--h:.62;--d:.35s"><div class="bb"><img class="o" src="p_penguin.webp" width="179" height="280" alt="" style=""><img class="z" src="p_penguin_z.webp" width="179" height="280" alt="" style=""></div></div><div class="pt " style="left:33.5%;--h:.72;--d:.2s"><div class="bb"><img class="o" src="p_unicorn.webp" width="218" height="387" alt="" style=""><img class="z" src="p_unicorn_z.webp" width="218" height="387" alt="" style=""></div></div><div class="pt " style="left:62%;--h:.6;--d:.5s"><div class="bb"><img class="o" src="p_panda.webp" width="207" height="283" alt="" style=""><img class="z" src="p_panda_z.webp" width="207" height="283" alt="" style=""></div></div><div class="pt " style="left:80%;--h:.7;--d:.28s"><div class="bb"><img class="o" src="p_bunny.webp" width="207" height="364" alt="" style=""><img class="z" src="p_bunny_z.webp" width="207" height="364" alt="" style=""></div></div></div>
         <h1 class="toy" id="cj" aria-label="Car Jam: Jam Town"><span style="--i:0;--l:#ffd23a"><b>C</b></span><span style="--i:1;--l:#ff9a4d"><b>a</b></span><span style="--i:2;--l:#ff7f8f"><b>r</b></span><i></i><span style="--i:4;--l:#8fe86f"><b>J</b></span><span style="--i:5;--l:#6fdcd0"><b>a</b></span><span style="--i:6;--l:#7fb8ff"><b>m</b></span></h1>
-        <div class="smk" id="roll" aria-hidden="true"><u></u><u></u><u></u><div class="eng"><img class="" src="assets/jam/c_red.webp" width="368" height="284" alt="" style=""></div></div>
+        <div class="smk" id="roll" aria-hidden="true"><u></u><u></u><u></u><div class="eng"><img class="" src="c_red.webp" width="368" height="284" alt="" style=""></div></div>
         <div class="pill" aria-hidden="true">Jam Town</div>
         <div class="soon"><p class="lab">Coming soon to Google Play</p></div>
       </div>
     </div>
-    <div id="c0" class="smk" aria-hidden="true"><div class="beam" id="beam"></div><u></u><u></u><u></u><div class="eng"><img class="" src="assets/jam/c_red.webp" width="368" height="284" alt="" style=""></div></div>
+    <div id="c0" class="smk" aria-hidden="true"><div class="beam" id="beam"></div><u></u><u></u><u></u><div class="eng"><img class="" src="c_red.webp" width="368" height="284" alt="" style=""></div></div>
   </div>
 </section>
 
@@ -203,14 +213,14 @@ h1,h2,h3,p{margin:0}
 <section class="pin" id="s3" aria-labelledby="ph">
   <span id="pets" style="position:absolute;top:110vh"></span>
   <div class="stage">
-    <div class="pbox"><div class="big"><div class="row" id="brow" aria-hidden="true"><div class="pt " style="left:-4%;--h:0.5;--s:0.02"><div class="bb"><img class="o" src="assets/jam/p_fox.webp" width="223" height="294" alt="" style=""><img class="z" src="assets/jam/p_fox_z.webp" width="223" height="294" alt="" style=""></div></div><div class="pt " style="left:9%;--h:0.52;--s:0.16"><div class="bb"><img class="o" src="assets/jam/p_koala.webp" width="245" height="277" alt="" style=""><img class="z" src="assets/jam/p_koala_z.webp" width="245" height="277" alt="" style=""></div></div><div class="pt " style="left:21%;--h:0.56;--s:0.08"><div class="bb"><img class="o" src="assets/jam/p_dragon.webp" width="300" height="320" alt="" style=""><img class="z" src="assets/jam/p_dragon_z.webp" width="300" height="320" alt="" style=""></div></div><div class="pt " style="left:34%;--h:0.48;--s:0.22"><div class="bb"><img class="o" src="assets/jam/p_hamster.webp" width="198" height="249" alt="" style=""><img class="z" src="assets/jam/p_hamster_z.webp" width="198" height="249" alt="" style=""></div></div><div class="pt " style="left:46%;--h:0.52;--s:0.04"><div class="bb"><img class="o" src="assets/jam/p_axolotl.webp" width="257" height="266" alt="" style=""><img class="z" src="assets/jam/p_axolotl_z.webp" width="257" height="266" alt="" style=""></div></div><div class="pt " style="left:57%;--h:0.52;--s:0.18"><div class="bb"><img class="o" src="assets/jam/p_sheep.webp" width="246" height="269" alt="" style=""><img class="z" src="assets/jam/p_sheep_z.webp" width="246" height="269" alt="" style=""></div></div><div class="pt " style="left:70%;--h:0.5;--s:0.1"><div class="bb"><img class="o" src="assets/jam/p_pig.webp" width="216" height="261" alt="" style=""><img class="z" src="assets/jam/p_pig_z.webp" width="216" height="261" alt="" style=""></div></div><div class="pt " style="left:82%;--h:0.5;--s:0.24"><div class="bb"><img class="o" src="assets/jam/p_chick.webp" width="167" height="224" alt="" style=""><img class="z" src="assets/jam/p_chick_z.webp" width="167" height="224" alt="" style=""></div></div><div class="pt " style="left:91%;--h:0.5;--s:0.06"><div class="bb"><img class="o" src="assets/jam/p_dog.webp" width="212" height="261" alt="" style=""><img class="z" src="assets/jam/p_dog_z.webp" width="212" height="261" alt="" style=""></div></div></div><h2 class="toy" id="ph" aria-label="Pets"><span style="--i:0;--l:#ff7f8f"><b>P</b></span><span style="--i:1;--l:#8fe86f"><b>e</b></span><span style="--i:2;--l:#6fdcd0"><b>t</b></span><span style="--i:3;--l:#7fb8ff"><b>s</b></span></h2></div>
+    <div class="pbox"><div class="big"><div class="row" id="brow" aria-hidden="true"><div class="pt " style="left:-4%;--h:0.5;--s:0.02"><div class="bb"><img class="o" src="p_fox.webp" width="223" height="294" alt="" style=""><img class="z" src="p_fox_z.webp" width="223" height="294" alt="" style=""></div></div><div class="pt " style="left:9%;--h:0.52;--s:0.16"><div class="bb"><img class="o" src="p_koala.webp" width="245" height="277" alt="" style=""><img class="z" src="p_koala_z.webp" width="245" height="277" alt="" style=""></div></div><div class="pt " style="left:21%;--h:0.56;--s:0.08"><div class="bb"><img class="o" src="p_dragon.webp" width="300" height="320" alt="" style=""><img class="z" src="p_dragon_z.webp" width="300" height="320" alt="" style=""></div></div><div class="pt " style="left:34%;--h:0.48;--s:0.22"><div class="bb"><img class="o" src="p_hamster.webp" width="198" height="249" alt="" style=""><img class="z" src="p_hamster_z.webp" width="198" height="249" alt="" style=""></div></div><div class="pt " style="left:46%;--h:0.52;--s:0.04"><div class="bb"><img class="o" src="p_axolotl.webp" width="257" height="266" alt="" style=""><img class="z" src="p_axolotl_z.webp" width="257" height="266" alt="" style=""></div></div><div class="pt " style="left:57%;--h:0.52;--s:0.18"><div class="bb"><img class="o" src="p_sheep.webp" width="246" height="269" alt="" style=""><img class="z" src="p_sheep_z.webp" width="246" height="269" alt="" style=""></div></div><div class="pt " style="left:70%;--h:0.5;--s:0.1"><div class="bb"><img class="o" src="p_pig.webp" width="216" height="261" alt="" style=""><img class="z" src="p_pig_z.webp" width="216" height="261" alt="" style=""></div></div><div class="pt " style="left:82%;--h:0.5;--s:0.24"><div class="bb"><img class="o" src="p_chick.webp" width="167" height="224" alt="" style=""><img class="z" src="p_chick_z.webp" width="167" height="224" alt="" style=""></div></div><div class="pt " style="left:91%;--h:0.5;--s:0.06"><div class="bb"><img class="o" src="p_dog.webp" width="212" height="261" alt="" style=""><img class="z" src="p_dog_z.webp" width="212" height="261" alt="" style=""></div></div></div><h2 class="toy" id="ph" aria-label="Pets"><span style="--i:0;--l:#ff7f8f"><b>P</b></span><span style="--i:1;--l:#8fe86f"><b>e</b></span><span style="--i:2;--l:#6fdcd0"><b>t</b></span><span style="--i:3;--l:#7fb8ff"><b>s</b></span></h2></div>
     <p class="lab sub">Everyone has a favorite food, outfit and toy. And something they hate.</p></div>
     <div class="walk" id="walk" aria-hidden="true"></div>
   </div>
 </section>
 <section class="dress" id="dress" aria-labelledby="dh">
   <h2 class="lab" id="dh">Dress them up</h2>
-  <div class="show" id="show"><button id="dp" type="button" aria-label="Change the outfit"><img id="dimg" src="assets/jam/p_redp.webp" alt=""></button></div>
+  <div class="show" id="show"><button id="dp" type="button" aria-label="Change the outfit"><img id="dimg" src="p_redp.webp" alt=""></button></div>
   <div class="pick"><div id="pick"></div></div>
 </section>
 
@@ -243,11 +253,11 @@ h1,h2,h3,p{margin:0}
     <div class="sk s0"></div><div class="sk s1"></div><div class="sk s2"></div><div class="sk s3"></div><div class="sk s4"></div>
     <h2 class="lab hd4" id="th">Rebuild your town</h2>
     <div id="names"><h3 class="wn">Cozy suburb</h3><h3 class="wn">Seaside</h3><h3 class="wn">Sunny farm</h3><h3 class="wn">Snowy mountain</h3><h3 class="wn">Magic forest</h3></div>
-    <div id="trk"><div class="wd" style="--g:#86d968"><img class="st" src="assets/jam/w0.webp" width="2650" height="628" alt="" style=""><div class="pt wk" style="left:18%;--d:0.0s"><div class="bb"><img class="o" src="assets/jam/p_dog.webp" width="212" height="261" alt="" style=""><img class="z" src="assets/jam/p_dog_z.webp" width="212" height="261" alt="" style=""></div></div><div class="pt wk" style="left:63%;--d:0.4s"><div class="bb"><img class="o" src="assets/jam/p_bunny.webp" width="207" height="364" alt="" style=""><img class="z" src="assets/jam/p_bunny_z.webp" width="207" height="364" alt="" style=""></div></div></div><div class="wd" style="--g:#fbe3a6"><img class="st" src="assets/jam/w1.webp" width="2695" height="469" alt="" loading=lazy style=""><div class="pt wk" style="left:30%;--d:0.4s"><div class="bb"><img class="o" src="assets/jam/p_axolotl.webp" width="257" height="266" alt="" style=""><img class="z" src="assets/jam/p_axolotl_z.webp" width="257" height="266" alt="" style=""></div></div><div class="pt wk" style="left:72%;--d:0.8s"><div class="bb"><img class="o" src="assets/jam/p_otter.webp" width="211" height="262" alt="" style=""><img class="z" src="assets/jam/p_otter_z.webp" width="211" height="262" alt="" style=""></div></div></div><div class="wd" style="--g:#b5dc62"><img class="st" src="assets/jam/w2.webp" width="2616" height="436" alt="" loading=lazy style=""><div class="pt wk" style="left:24%;--d:0.8s"><div class="bb"><img class="o" src="assets/jam/p_pig.webp" width="216" height="261" alt="" style=""><img class="z" src="assets/jam/p_pig_z.webp" width="216" height="261" alt="" style=""></div></div><div class="pt wk" style="left:60%;--d:1.2000000000000002s"><div class="bb"><img class="o" src="assets/jam/p_sheep.webp" width="246" height="269" alt="" style=""><img class="z" src="assets/jam/p_sheep_z.webp" width="246" height="269" alt="" style=""></div></div></div><div class="wd" style="--g:#f3f9ff"><img class="st" src="assets/jam/w3.webp" width="2625" height="522" alt="" loading=lazy style=""><div class="pt wk" style="left:35%;--d:1.2000000000000002s"><div class="bb"><img class="o" src="assets/jam/p_penguin.webp" width="179" height="280" alt="" style=""><img class="z" src="assets/jam/p_penguin_z.webp" width="179" height="280" alt="" style=""></div></div><div class="pt wk" style="left:78%;--d:1.6s"><div class="bb"><img class="o" src="assets/jam/p_fox.webp" width="223" height="294" alt="" style=""><img class="z" src="assets/jam/p_fox_z.webp" width="223" height="294" alt="" style=""></div></div></div><div class="wd" style="--g:#5fd6ae"><img class="st" src="assets/jam/w4.webp" width="2674" height="582" alt="" loading=lazy style=""><div class="pt wk" style="left:28%;--d:1.6s"><div class="bb"><img class="o" src="assets/jam/p_unicorn.webp" width="218" height="387" alt="" style=""><img class="z" src="assets/jam/p_unicorn_z.webp" width="218" height="387" alt="" style=""></div></div><div class="pt wk" style="left:58%;--d:2.0s"><div class="bb"><img class="o" src="assets/jam/p_dragon.webp" width="300" height="320" alt="" style=""><img class="z" src="assets/jam/p_dragon_z.webp" width="300" height="320" alt="" style=""></div></div></div></div>
+    <div id="trk"><div class="wd" style="--g:#86d968"><img class="st" src="w0.webp" width="2650" height="628" alt="" style=""><div class="pt wk" style="left:18%;--d:0.0s"><div class="bb"><img class="o" src="p_dog.webp" width="212" height="261" alt="" style=""><img class="z" src="p_dog_z.webp" width="212" height="261" alt="" style=""></div></div><div class="pt wk" style="left:63%;--d:0.4s"><div class="bb"><img class="o" src="p_bunny.webp" width="207" height="364" alt="" style=""><img class="z" src="p_bunny_z.webp" width="207" height="364" alt="" style=""></div></div></div><div class="wd" style="--g:#fbe3a6"><img class="st" src="w1.webp" width="2695" height="469" alt="" loading=lazy style=""><div class="pt wk" style="left:30%;--d:0.4s"><div class="bb"><img class="o" src="p_axolotl.webp" width="257" height="266" alt="" style=""><img class="z" src="p_axolotl_z.webp" width="257" height="266" alt="" style=""></div></div><div class="pt wk" style="left:72%;--d:0.8s"><div class="bb"><img class="o" src="p_otter.webp" width="211" height="262" alt="" style=""><img class="z" src="p_otter_z.webp" width="211" height="262" alt="" style=""></div></div></div><div class="wd" style="--g:#b5dc62"><img class="st" src="w2.webp" width="2616" height="436" alt="" loading=lazy style=""><div class="pt wk" style="left:24%;--d:0.8s"><div class="bb"><img class="o" src="p_pig.webp" width="216" height="261" alt="" style=""><img class="z" src="p_pig_z.webp" width="216" height="261" alt="" style=""></div></div><div class="pt wk" style="left:60%;--d:1.2000000000000002s"><div class="bb"><img class="o" src="p_sheep.webp" width="246" height="269" alt="" style=""><img class="z" src="p_sheep_z.webp" width="246" height="269" alt="" style=""></div></div></div><div class="wd" style="--g:#f3f9ff"><img class="st" src="w3.webp" width="2625" height="522" alt="" loading=lazy style=""><div class="pt wk" style="left:35%;--d:1.2000000000000002s"><div class="bb"><img class="o" src="p_penguin.webp" width="179" height="280" alt="" style=""><img class="z" src="p_penguin_z.webp" width="179" height="280" alt="" style=""></div></div><div class="pt wk" style="left:78%;--d:1.6s"><div class="bb"><img class="o" src="p_fox.webp" width="223" height="294" alt="" style=""><img class="z" src="p_fox_z.webp" width="223" height="294" alt="" style=""></div></div></div><div class="wd" style="--g:#5fd6ae"><img class="st" src="w4.webp" width="2674" height="582" alt="" loading=lazy style=""><div class="pt wk" style="left:28%;--d:1.6s"><div class="bb"><img class="o" src="p_unicorn.webp" width="218" height="387" alt="" style=""><img class="z" src="p_unicorn_z.webp" width="218" height="387" alt="" style=""></div></div><div class="pt wk" style="left:58%;--d:2.0s"><div class="bb"><img class="o" src="p_dragon.webp" width="300" height="320" alt="" style=""><img class="z" src="p_dragon_z.webp" width="300" height="320" alt="" style=""></div></div></div></div>
     <div class="road"><i id="rd4"></i></div>
-    <div class="on2" id="o1" aria-hidden="true"><div class="eng"><img src="assets/jam/c_pink.webp" alt=""></div></div>
-    <div class="on2" id="o2" aria-hidden="true"><div class="eng"><img src="assets/jam/c_yel.webp" alt=""></div></div>
-    <div id="c4" class="smk" aria-hidden="true"><u></u><u></u><u></u><div class="eng"><img class="" src="assets/jam/c_red.webp" width="368" height="284" alt="" style=""></div></div>
+    <div class="on2" id="o1" aria-hidden="true"><div class="eng"><img src="c_pink.webp" alt=""></div></div>
+    <div class="on2" id="o2" aria-hidden="true"><div class="eng"><img src="c_yel.webp" alt=""></div></div>
+    <div id="c4" class="smk" aria-hidden="true"><u></u><u></u><u></u><div class="eng"><img class="" src="c_red.webp" width="368" height="284" alt="" style=""></div></div>
     <div class="fl" id="sn" aria-hidden="true"></div><div class="fl" id="ff" aria-hidden="true"></div>
   </div>
 </section>
@@ -268,17 +278,32 @@ h1,h2,h3,p{margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <div class="night">
-  <footer class="foot"><div class="lg"><img src="assets/jam/logo-glow-purple.webp" alt="codeacobra games" width="1700" height="932"></div><small><span>© <span id="yr">2026</span> codeacobra games</span><a href="index.html">codeacobra.com</a><a href="privacy.html">Car Jam privacy policy</a></small></footer>
+  <footer class="foot"><div class="lg"><img src="logo-glow-purple.webp" alt="codeacobra games" width="1700" height="932"></div><small><span>© <span id="yr">2026</span> codeacobra games</span><a href="index.html">codeacobra.com</a><a href="privacy.html">Car Jam privacy policy</a></small></footer>
 </div>
 
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const META={"p_cat": [207, 283], "p_cat_z": [207, 283], "p_redp": [235, 277], "p_redp_z": [235, 277], "p_unicorn": [218, 387], "p_unicorn_z": [218, 387], "p_penguin": [179, 280], "p_penguin_z": [179, 280], "p_bunny": [207, 364], "p_bunny_z": [207, 364], "p_dog": [212, 261], "p_dog_z": [212, 261], "p_pig": [216, 261], "p_pig_z": [216, 261], "p_dragon": [300, 320], "p_dragon_z": [300, 320], "p_axolotl": [257, 266], "p_axolotl_z": [257, 266], "p_panda": [207, 283], "p_panda_z": [207, 283], "p_fox": [223, 294], "p_fox_z": [223, 294], "p_hamster": [198, 249], "p_hamster_z": [198, 249], "p_koala": [245, 277], "p_koala_z": [245, 277], "p_otter": [211, 262], "p_otter_z": [211, 262], "p_chick": [167, 224], "p_chick_z": [167, 224], "p_sheep": [246, 269], "p_sheep_z": [246, 269], "p_redp_1": [246, 384], "p_redp_2": [235, 312], "p_redp_3": [235, 351], "p_cat_1": [207, 324], "p_cat_2": [207, 283], "p_cat_3": [207, 283], "p_penguin_1": [179, 349], "p_penguin_2": [179, 330], "p_penguin_3": [200, 279], "p_unicorn_1": [300, 387], "p_unicorn_2": [218, 387], "p_unicorn_3": [218, 387], "p_pig_1": [231, 326], "p_pig_2": [251, 322], "p_pig_3": [216, 315], "p_axolotl_1": [257, 325], "p_axolotl_2": [262, 323], "p_axolotl_3": [257, 267], "p_bunny_1": [229, 364], "p_bunny_2": [207, 364], "p_bunny_3": [207, 364], "p_panda_1": [207, 320], "p_panda_2": [207, 289], "p_panda_3": [215, 286], "c_red": [368, 284], "c_yel": [368, 277], "c_teal": [368, 213], "c_pur": [368, 279], "c_blue": [540, 244], "c_pink": [540, 244], "c_grn": [368, 270], "t_1": [330, 222], "t_2": [482, 225], "t_3": [160, 287], "t_4": [160, 286], "t_5": [330, 208], "t_6": [160, 465], "t_7": [330, 192], "t_8": [482, 225], "t_9": [160, 287], "t_10": [330, 208]},P='assets/jam/';
+const META={"p_cat": [207, 283], "p_cat_z": [207, 283], "p_redp": [235, 277], "p_redp_z": [235, 277], "p_unicorn": [218, 387], "p_unicorn_z": [218, 387], "p_penguin": [179, 280], "p_penguin_z": [179, 280], "p_bunny": [207, 364], "p_bunny_z": [207, 364], "p_dog": [212, 261], "p_dog_z": [212, 261], "p_pig": [216, 261], "p_pig_z": [216, 261], "p_dragon": [300, 320], "p_dragon_z": [300, 320], "p_axolotl": [257, 266], "p_axolotl_z": [257, 266], "p_panda": [207, 283], "p_panda_z": [207, 283], "p_fox": [223, 294], "p_fox_z": [223, 294], "p_hamster": [198, 249], "p_hamster_z": [198, 249], "p_koala": [245, 277], "p_koala_z": [245, 277], "p_otter": [211, 262], "p_otter_z": [211, 262], "p_chick": [167, 224], "p_chick_z": [167, 224], "p_sheep": [246, 269], "p_sheep_z": [246, 269], "p_redp_1": [246, 384], "p_redp_2": [235, 312], "p_redp_3": [235, 351], "p_cat_1": [207, 324], "p_cat_2": [207, 283], "p_cat_3": [207, 283], "p_penguin_1": [179, 349], "p_penguin_2": [179, 330], "p_penguin_3": [200, 279], "p_unicorn_1": [300, 387], "p_unicorn_2": [218, 387], "p_unicorn_3": [218, 387], "p_pig_1": [231, 326], "p_pig_2": [251, 322], "p_pig_3": [216, 315], "p_axolotl_1": [257, 325], "p_axolotl_2": [262, 323], "p_axolotl_3": [257, 267], "p_bunny_1": [229, 364], "p_bunny_2": [207, 364], "p_bunny_3": [207, 364], "p_panda_1": [207, 320], "p_panda_2": [207, 289], "p_panda_3": [215, 286], "c_red": [368, 284], "c_yel": [368, 277], "c_teal": [368, 213], "c_pur": [368, 279], "c_blue": [540, 244], "c_pink": [540, 244], "c_grn": [368, 270], "t_1": [330, 222], "t_2": [482, 225], "t_3": [160, 287], "t_4": [160, 286], "t_5": [330, 208], "t_6": [160, 465], "t_7": [330, 192], "t_8": [482, 225], "t_9": [160, 287], "t_10": [330, 208]},P='';
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,a,b)=>cl((p-a)/(b-a)),ez=k=>k*k*(3-2*k),lerp=(a,b,k)=>a+(b-a)*k;
 $('#yr').textContent=new Date().getFullYear();
 RM?$('#arrive').remove():setTimeout(()=>$('#arrive').remove(),1500);
 let W=innerWidth,H=innerHeight;
+
+/* ---- sound: off until someone taps the button, because browsers ask for a tap first ---- */
+const SF={"vroom": [0.0, 1.279], "beep": [1.479, 0.684], "open": [2.364, 1.476], "letters": [4.039, 1.5], "pop": [5.739, 0.34], "equip": [6.279, 0.34], "v_redp": [6.819, 1.079], "v_cat": [8.098, 1.078], "v_penguin": [9.375, 1.077], "v_unicorn": [10.653, 1.079], "v_pig": [11.931, 1.078], "v_axolotl": [13.21, 1.076], "v_bunny": [14.486, 1.078], "v_panda": [15.764, 1.077]},sb=$('#snd');let A=null,mG,fG,song,fx,snd=false,asked=false,want=0,lastFx={},heard=false;
+function sBuild(){A=new(window.AudioContext||window.webkitAudioContext)();const c=A.createDynamicsCompressor();c.threshold.value=-14;c.connect(A.destination);mG=A.createGain();mG.gain.value=0;mG.connect(c);fG=A.createGain();fG.gain.value=.5;fG.connect(c);
+  song=new Audio(P+'music.mp3');song.loop=true;song.preload='auto';A.createMediaElementSource(song).connect(mG);
+  fetch(P+'sfx.mp3').then(q=>q.arrayBuffer()).then(b=>new Promise((y,n)=>A.decodeAudioData(b,y,n))).then(b=>{fx=b}).catch(()=>{})}
+function sfx(n,v=1,d=0,gap=90,rate=1){if(!snd||!fx||A.state!=='running'||document.hidden)return;const t=performance.now(),k=n[0]==='v'&&n[1]==='_'?'v_':n;if(t-(lastFx[k]||-1e4)<gap)return;lastFx[k]=t;const q=A.createBufferSource(),g=A.createGain();q.buffer=fx;q.playbackRate.value=rate;g.gain.value=v;q.connect(g).connect(fG);q.start(A.currentTime+d,SF[n][0],SF[n][1]+.06)}
+function sSet(on){snd=on;asked=true;sb.classList.remove('ask');sb.setAttribute('aria-pressed',on);
+  if(on){try{if(!A)sBuild();A.resume();const q=song.play();q&&q.catch(()=>{});if(!heard&&want<.01)q&&q.then(()=>{if(want<.01)song.pause()}).catch(()=>{})}catch(e){snd=false;sb.setAttribute('aria-pressed',false)}}
+  vol(-1)}
+function vol(w){if(w>=0){if(Math.abs(w-want)<.02)return;want=w}if(!A)return;const v=snd?want:0,t=A.currentTime;mG.gain.cancelScheduledValues(t);mG.gain.setTargetAtTime(v,t,v?.35:.18);
+  if(v>.01&&song.paused){heard=true;const q=song.play();q&&q.catch(()=>{})}if(v>.01)heard=true;
+  if(!v)setTimeout(()=>{if(!snd||want<.01)song.pause()},900)}
+sb.addEventListener('click',()=>sSet(!snd));
+document.addEventListener('visibilitychange',()=>{if(!A||!snd)return;if(document.hidden){song.pause();A.suspend()}else{A.resume();if(want>.01)song.play().catch(()=>{})}});
 
 /* ---- neon grid ---- */
 const gc=$('#grid'),gx=gc.getContext('2d');let off=0;
@@ -308,8 +333,8 @@ $('#walk').innerHTML=['redp_2','penguin_1','cat_2','bunny_2','unicorn_3','pig_3'
 const DR=['redp','cat','penguin','unicorn','pig','axolotl','bunny','panda'],dimg=$('#dimg'),look={redp:1};let cur='redp';
 $('#pick').innerHTML=DR.map(n=>`<button type="button" data-n="${n}" aria-pressed="${n===cur}" aria-label="${{redp:'Red panda',cat:'Kitten',penguin:'Baby penguin',unicorn:'Baby unicorn',pig:'Piglet',axolotl:'Axolotl',bunny:'Bunny',panda:'Baby panda'}[n]}"><img src="${P}p_${n}.webp" alt="" loading="lazy"></button>`).join('');
 const scl=n=>{const [,h]=META[n],b=META['p_'+cur][1];return h/Math.max(b,...[1,2,3].map(i=>META[`p_${cur}_${i}`][1]))};
-function wear(fx){const l=look[cur]||0,n='p_'+cur+(l?'_'+l:'');dimg.src=P+n+'.webp';dimg.style.height=scl(n)*100+'%';dimg.style.marginTop='';$('#dp').style.display='flex';$('#dp').style.alignItems='flex-end';
-  if(!fx)return;dimg.classList.remove('jmp');void dimg.offsetWidth;dimg.classList.add('jmp');if(RM)return;
+function wear(tap){const l=look[cur]||0,n='p_'+cur+(l?'_'+l:'');dimg.src=P+n+'.webp';dimg.style.height=scl(n)*100+'%';dimg.style.marginTop='';$('#dp').style.display='flex';$('#dp').style.alignItems='flex-end';
+  if(!tap)return;sfx('equip',.7);sfx('v_'+cur,.55,.09,250);dimg.classList.remove('jmp');void dimg.offsetWidth;dimg.classList.add('jmp');if(RM)return;
   for(let i=0;i<5;i++){const h=document.createElement('span');h.className='ht';h.textContent='♥';h.style.cssText=`left:${50+(i-2)*6}%;bottom:48%;--x:${(i-2)*46}px;--r:${(i-2)*14}deg;animation-delay:${i*.05}s`;$('#show').append(h);setTimeout(()=>h.remove(),1100)}}
 $('#dp').addEventListener('click',()=>{look[cur]=((look[cur]||0)+1)%4;wear(1)});
 $('#pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.n;if(look[cur]==null)look[cur]=1;$$('#pick button').forEach(q=>q.setAttribute('aria-pressed',q===b));wear(1)});
@@ -330,6 +355,7 @@ function measure(){W=innerWidth;H=st1.clientHeight;for(const s of S){s.top=s.e.g
   tops=lt.map((e,i)=>({x:box[i]+$('#cj').offsetLeft,w:e.offsetWidth,y:base-c.measureText(e.textContent).actualBoundingBoxAscent-em*.05}));
   walkW=walk.scrollWidth;trkW=trk.scrollWidth;wx=wds.map(e=>e.offsetLeft+e.offsetWidth/2);cw0=c0.offsetWidth;cw4=c4.offsetWidth;ow=[o1.offsetWidth,o2.offsetWidth];tw=ttl.offsetWidth}
 const topAt=x=>{let a=tops[0],b=tops[tops.length-1];if(x<=a.x)return a.y;for(let i=0;i<tops.length;i++){const t=tops[i];if(x<t.x+t.w)return x<t.x?lerp(tops[i-1].y,t.y,(x-tops[i-1].x-tops[i-1].w)/(t.x-tops[i-1].x-tops[i-1].w||1)):t.y}return b.y};
+let p0=0;
 function s1(p,ts){
   const far=Math.hypot(W,H)*1.05,i=seg(p,.3,.62);
   if(i<.9)grid(ts);
@@ -342,7 +368,8 @@ function s1(p,ts){
   const wr=ez(seg(i,.14,.94));wd0.style.clipPath=wr>=1?'none':`circle(${wr*far}px at ${cx}px ${cy}px)`;wd0.style.visibility=wr<=0?'hidden':'';
   neon.style.visibility=wr>=1?'hidden':'';
   const q=seg(p,.32,1);clouds.forEach(e=>e.style.transform=`translateX(${(1-q)*W*.3*e.dataset.k}px)`);tw0.firstElementChild.style.transform=`translateX(calc(-50% + ${(.5-q)*W*.3}px))`;rd0.style.transform=`translateX(${-(p*900%96)}px)`;
-  const go=p>.56;if(go!==st1.classList.contains('go')){st1.classList.toggle('go',go);goT=ts}
+  const go=p>.56;if(go!==st1.classList.contains('go')){st1.classList.toggle('go',go);goT=ts;if(go){sfx('letters',.8);[1,1.12,1.22,1.36,1.5].forEach((d,n)=>sfx('pop',.55,d,0,.9+n*.08));if(!asked){asked=true;sb.classList.add('ask');setTimeout(()=>sb.classList.remove('ask'),6000)}}}
+  if(p>p0&&p-p0<.2){if(p0<.06&&p>=.06)sfx('vroom',.6);if(p0<.31&&p>=.31)sfx('open',.6);if(p0<.505&&p>=.505)sfx('vroom',.6)}p0=p
   ttl.style.transform=`translateX(-50%) translateY(${-seg(p,.96,1)*20}px)`;
   /* the red car rolls over the letters */
   const T=RM?-1:((ts-goT)/1000-2.1)%7.5,k=go?seg(T,0,3.4):0,w=tw,rw=em*.86,X=lerp(-W*.6,w+W*.5,k),on=k>0&&k<1;
@@ -350,9 +377,11 @@ function s1(p,ts){
   if(on){const f=topAt(X+rw*.8),r=topAt(X+rw*.2),dx=X<-rw||X>w?0:1,h=rw*META.c_red[1]/META.c_red[0];roll._y=lerp(roll._y??r,(f+r)/2,.2);roll._r=lerp(roll._r||0,dx*Math.atan2(f-r,rw*.6)*57,.16);roll.style.transform=`translate(${X}px,${roll._y-h}px) rotate(${roll._r}deg)`}
   lb.forEach((e,n)=>{const c=tops[n]?tops[n].x+tops[n].w/2:0,d=on?Math.exp(-(((X+rw/2-c)/(em*.42))**2)):0,id=RM?0:Math.sin(ts/420+n*.8)*.012;e.style.transform=`translateY(${id*em}px) scale(${1+d*.1},${1-d*.13})`});
 }
+let q0=0;
 function s2(p){const n=cars.length,q=seg(p,.06,.84)*(n+1.4);for(const c of cars){const k=cl((q-c.k)/2.2),e=k*k,back=k>0&&k<.18?-Math.sin(k/.18*Math.PI)*.07:0,d=(e*1.25+back)*Math.max(W,H),[x,y]={L:[-d,0],R:[d,0],U:[0,-d],D:[0,d]}[c.d];
-  c.e.style.transform=`translate(${x}px,${y}px)`;c.e.style.visibility=k>=1?'hidden':'';c.e.classList.toggle('on',k>.02&&k<.45)}}
-function s3(p,ts){bp.forEach((e,i)=>{const k=seg(p,.13+bs[i]*1.2,.3+bs[i]*1.2),b=k<=0?0:k>=1?1:1+Math.pow(2,-8*k)*Math.sin((k*8-.75)*2.09);e.style.transform=`translateY(${lerp(95,0,b)}%) scale(${lerp(.3,1,cl(b))})`;e.style.opacity=k>0?1:0});
+  c.e.style.transform=`translate(${x}px,${y}px)`;c.e.style.visibility=k>=1?'hidden':'';const on=k>.02&&k<.45;if(on!==!!c.on){c.on=on;if(on&&k<.3&&q>q0)c.k%3?sfx('vroom',.32,0,160,.95+(c.k%4)*.06):sfx('beep',.6,0,200)}c.e.classList.toggle('on',on)}q0=q}
+const up=[];
+function s3(p,ts){bp.forEach((e,i)=>{const k=seg(p,.13+bs[i]*1.2,.3+bs[i]*1.2),b=k<=0?0:k>=1?1:1+Math.pow(2,-8*k)*Math.sin((k*8-.75)*2.09);e.style.transform=`translateY(${lerp(95,0,b)}%) scale(${lerp(.3,1,cl(b))})`;e.style.opacity=k>0?1:0;if(k>0!==!!up[i]){up[i]=k>0;if(k>0&&k<.6)sfx('pop',.6,0,70,.85+i*.05)}});
   pb.forEach((e,i)=>{const k=seg(p,i*.03,.14+i*.03),b=ez(k);e.style.transform=`translateY(${(1-b)*.5}em) scale(${.6+.4*b}) rotate(${(1-b)*(i%2?14:-14)+(RM?0:Math.sin(ts/500+i)*1.6)}deg)`});
   sub.style.opacity=seg(p,.18,.24);sub.style.transform=`translateY(${(1-seg(p,.18,.24))*30}px)`;
   walk.style.transform=`translateX(${lerp(-walkW-20,W+20,seg(p,.12,1))}px)`}
@@ -366,7 +395,7 @@ const F=[s1,s2,s3,s4];
 let pt=0;
 function frame(ts){const y=scrollY,gk=1-Math.exp(-Math.min(60,ts-pt)/165);pt=ts;S.forEach((s,i)=>{s.t=cl((y-s.top)/s.len);const v=y>s.top-H*1.05&&y<s.top+s.len+H*1.05;if(v!==s.vis){s.vis=v;s.e.classList.toggle('off',!v)}
     if(!v){s.p=s.t;return}s.p+=(s.t-s.p)*(RM?1:gk);if(Math.abs(s.t-s.p)<.00008)s.p=s.t;F[i](s.p,ts)});
-  const jam=S[0].p>.47&&y<S[3].top+S[3].len+H-60;nav.classList.toggle('jam',jam);nav.classList.toggle('nite',jam&&S[3].p>.8);requestAnimationFrame(frame)}
+  vol(S[0].p<.4?0:y>S[3].top+S[3].len+H*.5?.12:.42);const jam=S[0].p>.47&&y<S[3].top+S[3].len+H-60;nav.classList.toggle('jam',jam);nav.classList.toggle('nite',jam&&S[3].p>.8);requestAnimationFrame(frame)}
 addEventListener('load',()=>setTimeout(()=>$$('.stage img').reduce((q,m)=>q.then(()=>{m.loading='eager';return m.decode().catch(()=>{})}),Promise.resolve()),400));
 measure();S.forEach((s,i)=>{s.p=cl((scrollY-s.top)/s.len);F[i](s.p,0)});requestAnimationFrame(frame);
 let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw||matchMedia('(pointer:fine)').matches){lw=innerWidth;measure()}});addEventListener('load',measure);document.fonts&&document.fonts.ready.then(measure);
