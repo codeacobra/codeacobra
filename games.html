@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codeacobra Games</title>
+<meta name="description" content="Car Jam: Jam Town. A cozy parking puzzle with a town and pets, by codeacobra games. Coming soon to Google Play.">
+<meta property="og:type" content="website"><meta property="og:title" content="Car Jam: Jam Town"><meta property="og:description" content="A cozy parking puzzle with a town and pets. Coming soon to Google Play."><meta property="og:url" content="https://codeacobra.com/games.html">
+<meta property="og:image" content="https://codeacobra.com/assets/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050208">
+<link rel="icon" type="image/png" href="assets/cc-mark-purple.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/jam/fredoka-700.woff2" crossorigin>
+<style>
+/* VOICE: a dark studio that opens into a toy town. Few words.
+   IDEA: the neon void is only the garage door; a toy car drives in and the game world opens around it
+   PICTURE: the real pets, cars and buildings of Car Jam: Jam Town
+   COLOUR+TYPE: purple on black first, then the game's sky, grass, toy letters and Fredoka
+   LAYOUT: pinned scenes: neon to town, parking lot, pets, a drive through five worlds, night */
+@font-face{font-family:Fredoka;font-weight:600;src:url(assets/jam/fredoka-600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fredoka;font-weight:700;src:url(assets/jam/fredoka-700.woff2) format("woff2");font-display:swap}
+:root{--p:#8B2EFF;--p2:#B86BFF;--k:#050208;--br:#7a4a22;--cr:#fff8e6;--gap:calc(100lvh - 100svh);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--k);color:#fff;font:600 18px/1.4 Fredoka,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:none}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:4px solid #ffd23a;outline-offset:4px}
+.pin{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;contain:paint}
+.abs{position:absolute;inset:0}
+/* the game's toy letters */
+.toy{font-size:1em;display:flex;justify-content:center;font-weight:700;line-height:.95}
+.toy i{width:.2em}
+.toy span{display:inline-block}
+.toy b{display:inline-block;font-weight:700;color:var(--l);-webkit-text-stroke:.115em var(--br);paint-order:stroke fill;text-shadow:0 .085em 0 var(--br);transform-origin:50% 90%;will-change:transform}
+.lab{font-weight:700;color:#fff;-webkit-text-stroke:.2em var(--br);paint-order:stroke fill;text-shadow:0 .1em 0 var(--br);text-wrap:balance}
+/* the game's buttons */
+.tb{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 28px 13px;border-radius:20px;border:4px solid #fff;font:700 20px/1 Fredoka,sans-serif;color:#fff;text-decoration:none;cursor:pointer;background:linear-gradient(#a6f47f,#43bd36);box-shadow:0 6px 0 #2c7a20,0 12px 22px rgba(40,20,0,.25);text-shadow:0 2px 0 rgba(0,0,0,.28);transition:transform .12s,box-shadow .12s}
+.tb:hover{transform:translateY(-3px)}.tb:active{transform:translateY(5px);box-shadow:0 1px 0 #2c7a20}
+.tb.pk{background:linear-gradient(#ff9fd0,#f0559a);box-shadow:0 6px 0 #a52b66,0 12px 22px rgba(40,20,0,.25)}
+/* pets */
+.pt{position:absolute;bottom:0;will-change:transform}
+.pt .bb{position:relative;transform-origin:50% 100%;animation:bob 1.15s ease-in-out var(--d,0s) infinite}
+.pt img{height:var(--ph,120px);width:auto}
+.pt .z{position:absolute;inset:0;opacity:0;animation:blink 4.6s steps(1) calc(var(--d,0s)*3) infinite}
+@keyframes bob{0%,100%{transform:scale(1.04,.95)}50%{transform:translateY(-5%) scale(.98,1.03)}}
+@keyframes blink{0%,93%{opacity:0}94%,97.5%{opacity:1}98%{opacity:0}}
+/* cars */
+.eng{animation:eng .19s linear infinite;transform-origin:50% 80%}
+@keyframes eng{0%,100%{transform:rotate(-.5deg)}50%{transform:translateY(-2.5%) rotate(.6deg)}}
+.smk u{position:absolute;left:-3%;bottom:14%;width:9%;aspect-ratio:1;border-radius:50%;background:#fff;opacity:0;animation:smk .9s linear infinite}
+.smk u:nth-of-type(2){animation-delay:.3s}.smk u:nth-of-type(3){animation-delay:.6s}
+@keyframes smk{0%{transform:scale(.4);opacity:.95}100%{transform:translate(-260%,-120%) scale(2);opacity:0}}
+.off *{animation-play-state:paused!important}
+</style>
+</head>
+<body>
+
+<style>
+#arrive{position:fixed;inset:0;z-index:200;background:#000;display:grid;place-items:center;animation:open .8s .55s cubic-bezier(.77,0,.18,1) forwards;pointer-events:none}
+#arrive img{width:90px;height:auto;animation:jit .55s steps(3) both}
+@keyframes open{from{clip-path:inset(0)}to{clip-path:inset(50% 0)}}
+@keyframes jit{0%{opacity:0;transform:translate(-8px,0) skewX(20deg)}50%{opacity:1;transform:translate(6px,0)}100%{opacity:1;transform:none}}
+.nav{position:fixed;top:0;left:0;right:0;z-index:95;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(4vw,14px);pointer-events:none}
+.nav a{pointer-events:auto;text-decoration:none}
+.nav .bk{display:flex;align-items:center;gap:10px;min-height:46px;font-weight:700;font-size:16px;color:var(--p2);transition:color .4s}
+.nav .bk::before{content:"";width:38px;height:40px;background:currentColor;-webkit-mask:url(assets/cc-mark-black.png) center/contain no-repeat;mask:url(assets/cc-mark-black.png) center/contain no-repeat}
+.nav ul{display:flex;gap:2px;list-style:none;margin:0;padding:3px 6px;border-radius:999px;font-weight:700;font-size:16px;transition:background .4s,color .4s,box-shadow .4s}
+.nav li a{display:block;padding:11px 11px}
+.nav.jam .bk{color:var(--br)}.nav.nite .bk{color:var(--cr)}
+.nav.jam ul{background:var(--cr);color:var(--br);box-shadow:0 4px 0 rgba(122,74,34,.35)}
+@media(max-width:560px){.nav .bk span{display:none}.nav ul{font-size:15px}.nav li a{padding:12px 9px}}
+</style>
+<div id="arrive" aria-hidden="true"><img src="assets/cc-mark-purple.png" alt="" width="800" height="849"></div>
+<nav class="nav" id="nav" aria-label="Games">
+  <a class="bk" href="index.html" aria-label="Back to codeacobra"><span>codeacobra</span></a>
+  <ul><li><a href="#jam">Car Jam</a></li><li><a href="#pets">Pets</a></li><li><a href="#town">Town</a></li></ul>
+</nav>
+
+<!-- ============ 1. NEON turns into JAM TOWN ============ -->
+<style>
+#s1{height:520vh}
+.neon{background:radial-gradient(ellipse 60% 45% at 50% 42%,rgba(139,46,255,.28),transparent 70%),var(--k)}
+#grid{position:absolute;inset:0;width:100%;height:100%}
+.gl{position:absolute;left:50%;top:44svh;width:min(820px,88vw);will-change:transform,opacity}
+.gl{aspect-ratio:1400/632}.gl img{width:100%;height:auto}.gl .gw{position:absolute;width:121.43%;left:-10.715%;top:-23.73%}
+.gl .g{position:absolute;inset:0;opacity:.8}
+.g1{animation:g1 3.6s infinite steps(1)}.g2{animation:g2 3.6s infinite steps(1)}
+@keyframes g1{0%,86%,100%{clip-path:inset(100% 0 0 0);transform:none}88%{clip-path:inset(12% 0 64% 0);transform:translate(-14px,0)}91%{clip-path:inset(58% 0 20% 0);transform:translate(10px,0)}94%{clip-path:inset(30% 0 48% 0);transform:translate(-6px,0)}}
+@keyframes g2{0%,87%,100%{clip-path:inset(100% 0 0 0);transform:none}89%{clip-path:inset(70% 0 8% 0);transform:translate(12px,0)}92%{clip-path:inset(4% 0 80% 0);transform:translate(-10px,0)}95%{clip-path:inset(40% 0 40% 0);transform:translate(8px,0)}}
+.dn{position:absolute;left:50%;bottom:calc(var(--gap) + 26px);z-index:3;width:48px;height:48px;margin-left:-24px;display:grid;place-items:center;font-size:28px;text-decoration:none;color:var(--p2);animation:dn 1.5s ease-in-out infinite}
+@keyframes dn{50%{transform:translateY(8px)}}
+.iris{clip-path:circle(0 at 50% 74svh)}
+.sky0{background:linear-gradient(#6fc8ff,#a9e1ff 45%,#e6f7ff 74%)}
+.sun{position:absolute;right:9vw;top:13svh;width:clamp(70px,10vw,130px);aspect-ratio:1}
+.sun::before{content:"";position:absolute;inset:-34%;border-radius:50%;background:repeating-conic-gradient(#ffd76a 0 14deg,transparent 14deg 36deg);-webkit-mask:radial-gradient(circle,transparent 57%,#000 58% 69%,transparent 70%);mask:radial-gradient(circle,transparent 57%,#000 58% 69%,transparent 70%);animation:sp 24s linear infinite}
+.sun::after{content:"";position:absolute;inset:0;border-radius:50%;background:#fff0a0;box-shadow:inset -8px -8px 0 #ffe07a}
+@keyframes sp{to{transform:rotate(360deg)}}
+.cl{position:absolute;width:var(--w);will-change:transform}
+.cl svg{display:block;width:100%;animation:drift var(--t) ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(9vw)}}
+.gr0{position:absolute;left:-5%;right:-5%;bottom:0;height:calc(var(--gap) + 30svh);background:#86d968;border-radius:50% 50% 0 0/14% 14% 0 0;box-shadow:inset 0 10px 0 #9be57c}
+.tw0{position:absolute;left:50%;bottom:calc(var(--gap) + 20svh);height:min(32svh,28vw + 90px);width:auto}
+.road{position:absolute;left:0;right:0;bottom:calc(var(--gap) + 3svh);height:14svh;background:#8d8798;border-block:8px solid #fff1d2}
+.road i{position:absolute;left:-96px;right:-96px;top:50%;height:7px;margin-top:-3px;background:repeating-linear-gradient(90deg,#fff 0 48px,transparent 48px 96px);will-change:transform}
+.ttl{position:absolute;left:50%;top:15.5svh;width:max-content;font-size:min(23.5vw,31svh,330px);transform:translateX(-50%)}
+.ttl .toy{position:relative;z-index:2}
+.ttl .toy span{transform:translateY(-120vh)}
+.go .ttl .toy span{transform:none;animation:ltr .75s cubic-bezier(.3,1.7,.5,1) calc(var(--i)*.07s) backwards}
+@keyframes ltr{from{transform:translateY(-70vh) rotate(calc((var(--i) - 3)*26deg)) scale(.4)}}
+.pp{position:absolute;left:0;right:0;top:0;height:.36em;z-index:1}
+.pp .pt{--ph:calc(1em*var(--h));transform:translateY(100%) scale(.2);opacity:0;transition:transform .25s ease-in,opacity .2s}
+.go .pp .pt{opacity:1;transform:translateY(10%);transition:transform .8s cubic-bezier(.3,1.7,.5,1) calc(.8s + var(--d)*1.5),opacity .01s calc(.8s + var(--d)*1.5)}
+.pill{position:relative;z-index:3;display:table;margin:.12em auto 0;padding:.1em .8em .16em;font-size:.3em;line-height:1.1;font-weight:700;background:linear-gradient(#ff9fd0,#f0559a);border:.13em solid var(--br);border-radius:999px;box-shadow:0 .14em 0 var(--br);transform:rotate(-2.5deg) scale(0)}
+.go .pill{transform:rotate(-2.5deg);transition:transform .6s cubic-bezier(.3,1.7,.5,1) .7s}
+.soon{position:relative;z-index:3;margin-top:.8em;text-align:center;font-size:clamp(24px,.17em,42px);line-height:1.1;opacity:0;transform:translateY(30px)}
+.go .soon{opacity:1;transform:none;transition:.6s cubic-bezier(.3,1.7,.5,1) 1s}
+.soon .tb{margin-top:20px}
+#c0{position:absolute;left:0;bottom:calc(var(--gap) + 9svh);width:clamp(170px,21vw,320px);z-index:6;will-change:transform}
+#c0 img{width:100%;height:auto;position:relative}
+#c0 .beam{position:absolute;left:94%;bottom:4%;width:190%;height:62%;background:linear-gradient(90deg,rgba(255,240,170,.75),transparent);clip-path:polygon(0 38%,100% 0,100% 100%,0 52%)}
+#roll{position:absolute;left:0;top:0;width:.86em;z-index:4;opacity:0;will-change:transform}
+#roll img{width:100%;height:auto;position:relative}
+</style>
+<section class="pin" id="s1" aria-label="codeacobra games">
+  <span id="jam" style="position:absolute;top:360vh"></span>
+  <div class="stage" id="st1">
+    <div class="abs neon" id="neon">
+      <canvas id="grid" aria-hidden="true"></canvas>
+      <div class="gl" id="gl"><img class="gw" src="assets/jam/logo-glow.webp" alt="codeacobra games" width="1700" height="932"><img class="g g1" src="assets/wordmark-games-purple.png" alt="" width="1400" height="632"><img class="g g2" src="assets/wordmark-games-white.png" alt="" width="1400" height="632"></div>
+      <a class="dn" id="dn" href="#jam" aria-label="Scroll down">↓</a>
+    </div>
+    <div class="abs iris sky0" id="w0">
+      <div class="sun" aria-hidden="true"></div>
+      <div class="cl" data-k=".5" style="--w:clamp(120px,17vw,260px);--t:9s;left:4vw;top:16svh"><svg viewBox="0 0 200 90" aria-hidden="true"><path d="M30 84a28 28 0 0 1 2-56 40 40 0 0 1 74-10 32 32 0 0 1 50 18 25 25 0 0 1 12 48z" fill="#fff"/></svg></div>
+      <div class="cl" data-k=".9" style="--w:clamp(90px,12vw,190px);--t:12s;left:62vw;top:9svh"><svg viewBox="0 0 200 90" aria-hidden="true"><path d="M30 84a28 28 0 0 1 2-56 40 40 0 0 1 74-10 32 32 0 0 1 50 18 25 25 0 0 1 12 48z" fill="#fff"/></svg></div>
+      <div class="cl" data-k=".7" style="--w:clamp(100px,14vw,220px);--t:10s;left:78vw;top:44svh"><svg viewBox="0 0 200 90" aria-hidden="true"><path d="M30 84a28 28 0 0 1 2-56 40 40 0 0 1 74-10 32 32 0 0 1 50 18 25 25 0 0 1 12 48z" fill="#fff"/></svg></div>
+      <div class="cl" data-k="1.1" style="--w:clamp(80px,10vw,160px);--t:14s;left:-3vw;top:50svh"><svg viewBox="0 0 200 90" aria-hidden="true"><path d="M30 84a28 28 0 0 1 2-56 40 40 0 0 1 74-10 32 32 0 0 1 50 18 25 25 0 0 1 12 48z" fill="#fff"/></svg></div>
+      <div class="gr0"></div>
+      <div id="tw0" style="position:absolute;inset:0"><img class="tw0" src="assets/jam/w0.webp" width="2650" height="628" alt="" style=""></div>
+      <div class="road"><i id="rd0"></i></div>
+      <div class="ttl" id="ttl">
+        <div class="pp" aria-hidden="true"><div class="pt " style="left:-3%;--h:.62;--d:.1s"><div class="bb"><img class="o" src="assets/jam/p_redp.webp" width="235" height="277" alt="" style=""><img class="z" src="assets/jam/p_redp_z.webp" width="235" height="277" alt="" style=""></div></div><div class="pt " style="left:16%;--h:.62;--d:.35s"><div class="bb"><img class="o" src="assets/jam/p_penguin.webp" width="179" height="280" alt="" style=""><img class="z" src="assets/jam/p_penguin_z.webp" width="179" height="280" alt="" style=""></div></div><div class="pt " style="left:33.5%;--h:.72;--d:.2s"><div class="bb"><img class="o" src="assets/jam/p_unicorn.webp" width="218" height="387" alt="" style=""><img class="z" src="assets/jam/p_unicorn_z.webp" width="218" height="387" alt="" style=""></div></div><div class="pt " style="left:62%;--h:.6;--d:.5s"><div class="bb"><img class="o" src="assets/jam/p_panda.webp" width="207" height="283" alt="" style=""><img class="z" src="assets/jam/p_panda_z.webp" width="207" height="283" alt="" style=""></div></div><div class="pt " style="left:80%;--h:.7;--d:.28s"><div class="bb"><img class="o" src="assets/jam/p_bunny.webp" width="207" height="364" alt="" style=""><img class="z" src="assets/jam/p_bunny_z.webp" width="207" height="364" alt="" style=""></div></div></div>
+        <h1 class="toy" id="cj" aria-label="Car Jam: Jam Town"><span style="--i:0;--l:#ffd23a"><b>C</b></span><span style="--i:1;--l:#ff9a4d"><b>a</b></span><span style="--i:2;--l:#ff7f8f"><b>r</b></span><i></i><span style="--i:4;--l:#8fe86f"><b>J</b></span><span style="--i:5;--l:#6fdcd0"><b>a</b></span><span style="--i:6;--l:#7fb8ff"><b>m</b></span></h1>
+        <div class="smk" id="roll" aria-hidden="true"><u></u><u></u><u></u><div class="eng"><img class="" src="assets/jam/c_red.webp" width="368" height="284" alt="" style=""></div></div>
+        <div class="pill" aria-hidden="true">Jam Town</div>
+        <div class="soon"><p class="lab">Coming soon to Google Play</p></div>
+      </div>
+    </div>
+    <div id="c0" class="smk" aria-hidden="true"><div class="beam" id="beam"></div><u></u><u></u><u></u><div class="eng"><img class="" src="assets/jam/c_red.webp" width="368" height="284" alt="" style=""></div></div>
+  </div>
+</section>
+
+<!-- ============ 2. THE PARKING LOT ============ -->
+<style>
+#s2{height:430vh;background:#86d968}
+#s2 .stage{background:radial-gradient(circle at 20% 15%,#97e279 0 12%,transparent 12.5%),radial-gradient(circle at 85% 80%,#97e279 0 16%,transparent 16.5%),#86d968;display:grid;place-items:center;padding-bottom:var(--gap)}
+.lot{position:relative;width:calc(var(--u)*var(--nx) + var(--u)*.5);height:calc(var(--u)*.86*var(--ny) + var(--u)*.5);background:#8d8798;border:calc(var(--u)*.1) solid #fff1d2;border-radius:calc(var(--u)*.3);box-shadow:0 calc(var(--u)*.12) 0 #6fbf53}
+.lot::before{content:"";position:absolute;inset:calc(var(--u)*.15);border-radius:calc(var(--u)*.2);background:repeating-linear-gradient(90deg,transparent 0 calc(var(--u) - 5px),rgba(255,255,255,.28) calc(var(--u) - 5px) var(--u))}
+.ltx{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:.35em;text-align:center;padding:0 5%;font-size:calc(var(--u)*var(--tf));line-height:1.02}
+.ltx h2{font-size:1em}.ltx p{font-size:.36em;line-height:1.2}
+.cr{position:absolute;will-change:transform}
+.cr img{width:100%;height:auto}
+.cr .hk{position:absolute;left:50%;top:-12%;font-size:calc(var(--u)*.3);opacity:0;transform:translate(-50%,40%) scale(.3) rotate(-8deg);transition:.25s cubic-bezier(.3,1.7,.5,1)}
+.cr.on .hk{opacity:1;transform:translate(-50%,0) rotate(-8deg)}
+</style>
+<section class="pin" id="s2" aria-labelledby="lh">
+  <div class="stage"><div class="lot" id="lot"><div class="ltx"><h2 class="lab" id="lh">Swipe the cars out</h2><p class="lab">No timers. No lives.</p></div></div></div>
+</section>
+
+<!-- ============ 3. PETS ============ -->
+<style>
+#s3{height:330vh}
+#s3 .stage{background:linear-gradient(#ffd9ec,#ffe9c4 70%)}
+#s3 .stage::before{content:"";position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.34) 0 9deg,transparent 9deg 18deg);animation:sp 90s linear infinite}
+.pbox{position:absolute;left:50%;top:48svh;width:min(1180px,92vw);transform:translate(-50%,-50%)}
+.big{position:relative;width:max-content;margin:0 auto;font-size:min(39vw,54svh,560px)}.big b{-webkit-text-stroke-width:.062em}
+.big .toy{position:relative;z-index:2}
+.big .row{position:absolute;left:0;right:4%;bottom:60%;height:0;z-index:1}
+.big .pt{--ph:calc(1em*var(--h));transform:translateY(130%)}
+.pbox .sub{position:relative;z-index:3;margin:.15em auto 0;text-align:center;font-size:clamp(23px,2.7vw,38px);line-height:1.12;max-width:21em}
+.walk{position:absolute;left:0;bottom:calc(var(--gap) + 1svh);display:flex;gap:clamp(14px,3vw,46px);align-items:flex-end;will-change:transform}
+.walk .pt{position:relative;--ph:clamp(74px,12svh,130px)}.walk .bb{animation-duration:.5s;animation-name:wlk}
+@keyframes wlk{0%,100%{transform:rotate(-4deg)}50%{transform:translateY(-12%) rotate(4deg)}}
+.dress{position:relative;background:linear-gradient(#ffe9c4,#a9e1ff 34%,#a9e1ff);color:var(--br);padding:clamp(70px,11vw,130px) max(5vw,16px) 0;text-align:center;overflow:hidden}
+.dress h2{font-size:clamp(42px,7vw,92px);line-height:1}
+.show{position:relative;height:clamp(330px,46vw,520px);margin-top:20px}
+.show::before{content:"";position:absolute;left:-20vw;right:-20vw;bottom:0;height:34%;background:#86d968;border-radius:50% 50% 0 0/60% 60% 0 0;box-shadow:inset 0 10px 0 #9be57c}
+#dp{all:unset;box-sizing:border-box;position:absolute;left:50%;bottom:9%;height:78%;transform:translateX(-50%);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#dp:focus-visible{outline:4px solid #f0559a;border-radius:30px}
+#dp img{height:100%;width:auto;transform-origin:50% 100%}
+.jmp{animation:jmp .6s cubic-bezier(.3,1.4,.5,1)}
+@keyframes jmp{0%{transform:scale(1.14,.8)}35%{transform:translateY(-22%) scale(.92,1.1) rotate(5deg)}70%{transform:scale(1.08,.92)}100%{transform:none}}
+.ht{position:absolute;font-size:34px;color:#ff5f8f;pointer-events:none;animation:ht .9s ease-out forwards;-webkit-text-stroke:6px #fff;paint-order:stroke fill}
+@keyframes ht{from{transform:translate(-50%,0) scale(.3)}30%{opacity:1}to{transform:translate(calc(-50% + var(--x)),-190px) rotate(var(--r)) scale(1.2);opacity:0}}
+.pick{background:#86d968;padding:10px 0 clamp(60px,8vw,100px);margin:0 calc(-1*max(5vw,16px))}
+.pick div{display:flex;gap:12px;overflow-x:auto;justify-content:safe center;padding:8px 16px 14px;scrollbar-width:none}
+.pick button{all:unset;box-sizing:border-box;flex:none;width:84px;height:92px;padding:9px;border-radius:24px;background:var(--cr);box-shadow:0 5px 0 #d8c39a;cursor:pointer;display:grid;place-items:center;transition:transform .15s}
+.pick button:hover{transform:translateY(-4px)}.pick button[aria-pressed=true]{background:#ffd23a;box-shadow:0 5px 0 #c98d12}
+.pick button:focus-visible{outline:4px solid #f0559a;outline-offset:3px}
+.pick img{height:70px;width:100%;object-fit:contain}
+</style>
+<section class="pin" id="s3" aria-labelledby="ph">
+  <span id="pets" style="position:absolute;top:110vh"></span>
+  <div class="stage">
+    <div class="pbox"><div class="big"><div class="row" id="brow" aria-hidden="true"><div class="pt " style="left:-4%;--h:0.5;--s:0.02"><div class="bb"><img class="o" src="assets/jam/p_fox.webp" width="223" height="294" alt="" style=""><img class="z" src="assets/jam/p_fox_z.webp" width="223" height="294" alt="" style=""></div></div><div class="pt " style="left:9%;--h:0.52;--s:0.16"><div class="bb"><img class="o" src="assets/jam/p_koala.webp" width="245" height="277" alt="" style=""><img class="z" src="assets/jam/p_koala_z.webp" width="245" height="277" alt="" style=""></div></div><div class="pt " style="left:21%;--h:0.56;--s:0.08"><div class="bb"><img class="o" src="assets/jam/p_dragon.webp" width="300" height="320" alt="" style=""><img class="z" src="assets/jam/p_dragon_z.webp" width="300" height="320" alt="" style=""></div></div><div class="pt " style="left:34%;--h:0.48;--s:0.22"><div class="bb"><img class="o" src="assets/jam/p_hamster.webp" width="198" height="249" alt="" style=""><img class="z" src="assets/jam/p_hamster_z.webp" width="198" height="249" alt="" style=""></div></div><div class="pt " style="left:46%;--h:0.52;--s:0.04"><div class="bb"><img class="o" src="assets/jam/p_axolotl.webp" width="257" height="266" alt="" style=""><img class="z" src="assets/jam/p_axolotl_z.webp" width="257" height="266" alt="" style=""></div></div><div class="pt " style="left:57%;--h:0.52;--s:0.18"><div class="bb"><img class="o" src="assets/jam/p_sheep.webp" width="246" height="269" alt="" style=""><img class="z" src="assets/jam/p_sheep_z.webp" width="246" height="269" alt="" style=""></div></div><div class="pt " style="left:70%;--h:0.5;--s:0.1"><div class="bb"><img class="o" src="assets/jam/p_pig.webp" width="216" height="261" alt="" style=""><img class="z" src="assets/jam/p_pig_z.webp" width="216" height="261" alt="" style=""></div></div><div class="pt " style="left:82%;--h:0.5;--s:0.24"><div class="bb"><img class="o" src="assets/jam/p_chick.webp" width="167" height="224" alt="" style=""><img class="z" src="assets/jam/p_chick_z.webp" width="167" height="224" alt="" style=""></div></div><div class="pt " style="left:91%;--h:0.5;--s:0.06"><div class="bb"><img class="o" src="assets/jam/p_dog.webp" width="212" height="261" alt="" style=""><img class="z" src="assets/jam/p_dog_z.webp" width="212" height="261" alt="" style=""></div></div></div><h2 class="toy" id="ph" aria-label="Pets"><span style="--i:0;--l:#ff7f8f"><b>P</b></span><span style="--i:1;--l:#8fe86f"><b>e</b></span><span style="--i:2;--l:#6fdcd0"><b>t</b></span><span style="--i:3;--l:#7fb8ff"><b>s</b></span></h2></div>
+    <p class="lab sub">Everyone has a favorite food, outfit and toy. And something they hate.</p></div>
+    <div class="walk" id="walk" aria-hidden="true"></div>
+  </div>
+</section>
+<section class="dress" id="dress" aria-labelledby="dh">
+  <h2 class="lab" id="dh">Dress them up</h2>
+  <div class="show" id="show"><button id="dp" type="button" aria-label="Change the outfit"><img id="dimg" src="assets/jam/p_redp.webp" alt=""></button></div>
+  <div class="pick"><div id="pick"></div></div>
+</section>
+
+<!-- ============ 4. DRIVE THROUGH THE FIVE WORLDS ============ -->
+<style>
+#s4{height:760vh}
+.sk{position:absolute;inset:0;opacity:0;will-change:opacity}
+.s0{opacity:1;background:linear-gradient(#6fc8ff,#a9e1ff 45%,#e6f7ff 75%)}.s1{background:linear-gradient(#3fb4f0,#8fe0fa 45%,#fff3d6 75%)}.s2{background:linear-gradient(#74bdf5,#ffe2a8 55%,#fff0cf 75%)}.s3{background:linear-gradient(#5a86c9,#a9c8ec 45%,#f0e6f6 75%)}.s4{background:linear-gradient(#241d5c,#5a3f9a 45%,#c77fc4 78%)}
+.hd4{position:absolute;left:0;right:0;top:calc(76px + 1svh);text-align:center;z-index:1;font-size:clamp(26px,3.4vw,44px);line-height:1}
+.wn{position:absolute;left:0;right:0;top:calc(76px + 7svh);text-align:center;font-size:min(12.4vw,19svh,170px);line-height:.95;font-weight:700;color:#fff;-webkit-text-stroke:.13em var(--br);paint-order:stroke fill;text-shadow:0 .08em 0 var(--br);opacity:0;will-change:transform,opacity}
+#trk{position:absolute;left:0;bottom:0;top:0;display:flex;will-change:transform}
+.wd{position:relative;flex:none;--th:min(45svh,58vw + 60px);width:calc(var(--th)*4.3);height:100%}
+.wd::before{content:"";position:absolute;left:-1px;right:-1px;bottom:0;height:calc(var(--gap) + 31svh);background:var(--g);box-shadow:inset 0 10px 0 rgba(255,255,255,.28)}
+.wd+.wd::before{left:-9vw;border-top-left-radius:9vw 60px}
+.st{position:absolute;left:3%;bottom:calc(var(--gap) + 24svh);height:auto;width:94%}
+.wk{--ph:clamp(80px,14svh,140px);bottom:calc(var(--gap) + 20svh)!important}
+#s4 .road{bottom:var(--gap);height:18svh}
+#c4{position:absolute;left:50%;bottom:calc(var(--gap) + 3svh);width:clamp(170px,20vw,310px);will-change:transform}
+#c4 img,.on2 img{width:100%;height:auto;position:relative}
+.on2{position:absolute;left:0;bottom:calc(var(--gap) + 9.5svh);width:clamp(140px,16.5vw,250px);will-change:transform}
+.fl{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s;pointer-events:none}.fl.on{opacity:1;visibility:visible;transition:opacity .6s}.fl:not(.on) i{animation-play-state:paused}
+.fl i{position:absolute;border-radius:50%;background:#fff;animation:snow var(--t) linear var(--e) infinite}
+@keyframes snow{from{transform:translate(0,-5vh)}to{transform:translate(-14vw,108vh)}}
+#ff i{background:#fff3a0;box-shadow:0 0 14px 5px rgba(255,235,120,.7);animation:ffl var(--t) ease-in-out var(--e) infinite alternate}
+@keyframes ffl{from{transform:translate(0,0);opacity:.1}to{transform:translate(6vw,-9vh);opacity:1}}
+</style>
+<section class="pin" id="s4" aria-labelledby="th">
+  <span id="town" style="position:absolute;top:20vh"></span>
+  <div class="stage" id="st4">
+    <div class="sk s0"></div><div class="sk s1"></div><div class="sk s2"></div><div class="sk s3"></div><div class="sk s4"></div>
+    <h2 class="lab hd4" id="th">Rebuild your town</h2>
+    <div id="names"><h3 class="wn">Cozy suburb</h3><h3 class="wn">Seaside</h3><h3 class="wn">Sunny farm</h3><h3 class="wn">Snowy mountain</h3><h3 class="wn">Magic forest</h3></div>
+    <div id="trk"><div class="wd" style="--g:#86d968"><img class="st" src="assets/jam/w0.webp" width="2650" height="628" alt="" style=""><div class="pt wk" style="left:18%;--d:0.0s"><div class="bb"><img class="o" src="assets/jam/p_dog.webp" width="212" height="261" alt="" style=""><img class="z" src="assets/jam/p_dog_z.webp" width="212" height="261" alt="" style=""></div></div><div class="pt wk" style="left:63%;--d:0.4s"><div class="bb"><img class="o" src="assets/jam/p_bunny.webp" width="207" height="364" alt="" style=""><img class="z" src="assets/jam/p_bunny_z.webp" width="207" height="364" alt="" style=""></div></div></div><div class="wd" style="--g:#fbe3a6"><img class="st" src="assets/jam/w1.webp" width="2695" height="469" alt="" loading=lazy style=""><div class="pt wk" style="left:30%;--d:0.4s"><div class="bb"><img class="o" src="assets/jam/p_axolotl.webp" width="257" height="266" alt="" style=""><img class="z" src="assets/jam/p_axolotl_z.webp" width="257" height="266" alt="" style=""></div></div><div class="pt wk" style="left:72%;--d:0.8s"><div class="bb"><img class="o" src="assets/jam/p_otter.webp" width="211" height="262" alt="" style=""><img class="z" src="assets/jam/p_otter_z.webp" width="211" height="262" alt="" style=""></div></div></div><div class="wd" style="--g:#b5dc62"><img class="st" src="assets/jam/w2.webp" width="2616" height="436" alt="" loading=lazy style=""><div class="pt wk" style="left:24%;--d:0.8s"><div class="bb"><img class="o" src="assets/jam/p_pig.webp" width="216" height="261" alt="" style=""><img class="z" src="assets/jam/p_pig_z.webp" width="216" height="261" alt="" style=""></div></div><div class="pt wk" style="left:60%;--d:1.2000000000000002s"><div class="bb"><img class="o" src="assets/jam/p_sheep.webp" width="246" height="269" alt="" style=""><img class="z" src="assets/jam/p_sheep_z.webp" width="246" height="269" alt="" style=""></div></div></div><div class="wd" style="--g:#f3f9ff"><img class="st" src="assets/jam/w3.webp" width="2625" height="522" alt="" loading=lazy style=""><div class="pt wk" style="left:35%;--d:1.2000000000000002s"><div class="bb"><img class="o" src="assets/jam/p_penguin.webp" width="179" height="280" alt="" style=""><img class="z" src="assets/jam/p_penguin_z.webp" width="179" height="280" alt="" style=""></div></div><div class="pt wk" style="left:78%;--d:1.6s"><div class="bb"><img class="o" src="assets/jam/p_fox.webp" width="223" height="294" alt="" style=""><img class="z" src="assets/jam/p_fox_z.webp" width="223" height="294" alt="" style=""></div></div></div><div class="wd" style="--g:#5fd6ae"><img class="st" src="assets/jam/w4.webp" width="2674" height="582" alt="" loading=lazy style=""><div class="pt wk" style="left:28%;--d:1.6s"><div class="bb"><img class="o" src="assets/jam/p_unicorn.webp" width="218" height="387" alt="" style=""><img class="z" src="assets/jam/p_unicorn_z.webp" width="218" height="387" alt="" style=""></div></div><div class="pt wk" style="left:58%;--d:2.0s"><div class="bb"><img class="o" src="assets/jam/p_dragon.webp" width="300" height="320" alt="" style=""><img class="z" src="assets/jam/p_dragon_z.webp" width="300" height="320" alt="" style=""></div></div></div></div>
+    <div class="road"><i id="rd4"></i></div>
+    <div class="on2" id="o1" aria-hidden="true"><div class="eng"><img src="assets/jam/c_pink.webp" alt=""></div></div>
+    <div class="on2" id="o2" aria-hidden="true"><div class="eng"><img src="assets/jam/c_yel.webp" alt=""></div></div>
+    <div id="c4" class="smk" aria-hidden="true"><u></u><u></u><u></u><div class="eng"><img class="" src="assets/jam/c_red.webp" width="368" height="284" alt="" style=""></div></div>
+    <div class="fl" id="sn" aria-hidden="true"></div><div class="fl" id="ff" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ============ 5. NIGHT: back to codeacobra ============ -->
+<style>
+.night{position:relative;background:linear-gradient(#5a5366,#241d5c 90px,#120a2e 45%,var(--k));padding:clamp(90px,11vw,150px) max(5vw,16px) calc(96px + env(safe-area-inset-bottom));text-align:center}
+.media{max-width:1100px;margin:0 auto clamp(90px,11vw,140px)}
+.tr{display:block;width:100%;aspect-ratio:16/9;border-radius:26px;border:6px solid #fff;background:#000;box-shadow:0 8px 0 #4a3a8a,0 0 90px rgba(139,46,255,.5)}
+.row2{display:flex;gap:16px;margin-top:40px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 16px;scrollbar-width:thin;scrollbar-color:var(--p) transparent}
+.row2 img{flex:none;width:auto;height:min(560px,120vw);border-radius:22px;scroll-snap-align:center}
+.ar{display:flex;justify-content:center;gap:12px;margin-top:10px}
+.ar button{all:unset;cursor:pointer;width:52px;height:52px;border-radius:18px;display:grid;place-items:center;font-size:22px;background:var(--p);box-shadow:0 5px 0 #5414a8}
+.ar button:focus-visible{outline:4px solid #ffd23a}
+.lg{position:relative;aspect-ratio:1400/632;margin:0 auto}.lg{width:min(560px,84vw)}.lg img{position:absolute;width:121.43%;height:auto;left:-10.715%;top:-23.73%}
+.foot small{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin-top:30px;font-size:15px;color:#b9a9d6}
+.foot small a{padding:6px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<div class="night">
+  <footer class="foot"><div class="lg"><img src="assets/jam/logo-glow-purple.webp" alt="codeacobra games" width="1700" height="932"></div><small><span>© <span id="yr">2026</span> codeacobra games</span><a href="index.html">codeacobra.com</a><a href="privacy.html">Car Jam privacy policy</a></small></footer>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const META={"p_cat": [207, 283], "p_cat_z": [207, 283], "p_redp": [235, 277], "p_redp_z": [235, 277], "p_unicorn": [218, 387], "p_unicorn_z": [218, 387], "p_penguin": [179, 280], "p_penguin_z": [179, 280], "p_bunny": [207, 364], "p_bunny_z": [207, 364], "p_dog": [212, 261], "p_dog_z": [212, 261], "p_pig": [216, 261], "p_pig_z": [216, 261], "p_dragon": [300, 320], "p_dragon_z": [300, 320], "p_axolotl": [257, 266], "p_axolotl_z": [257, 266], "p_panda": [207, 283], "p_panda_z": [207, 283], "p_fox": [223, 294], "p_fox_z": [223, 294], "p_hamster": [198, 249], "p_hamster_z": [198, 249], "p_koala": [245, 277], "p_koala_z": [245, 277], "p_otter": [211, 262], "p_otter_z": [211, 262], "p_chick": [167, 224], "p_chick_z": [167, 224], "p_sheep": [246, 269], "p_sheep_z": [246, 269], "p_redp_1": [246, 384], "p_redp_2": [235, 312], "p_redp_3": [235, 351], "p_cat_1": [207, 324], "p_cat_2": [207, 283], "p_cat_3": [207, 283], "p_penguin_1": [179, 349], "p_penguin_2": [179, 330], "p_penguin_3": [200, 279], "p_unicorn_1": [300, 387], "p_unicorn_2": [218, 387], "p_unicorn_3": [218, 387], "p_pig_1": [231, 326], "p_pig_2": [251, 322], "p_pig_3": [216, 315], "p_axolotl_1": [257, 325], "p_axolotl_2": [262, 323], "p_axolotl_3": [257, 267], "p_bunny_1": [229, 364], "p_bunny_2": [207, 364], "p_bunny_3": [207, 364], "p_panda_1": [207, 320], "p_panda_2": [207, 289], "p_panda_3": [215, 286], "c_red": [368, 284], "c_yel": [368, 277], "c_teal": [368, 213], "c_pur": [368, 279], "c_blue": [540, 244], "c_pink": [540, 244], "c_grn": [368, 270], "t_1": [330, 222], "t_2": [482, 225], "t_3": [160, 287], "t_4": [160, 286], "t_5": [330, 208], "t_6": [160, 465], "t_7": [330, 192], "t_8": [482, 225], "t_9": [160, 287], "t_10": [330, 208]},P='assets/jam/';
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,a,b)=>cl((p-a)/(b-a)),ez=k=>k*k*(3-2*k),lerp=(a,b,k)=>a+(b-a)*k;
+$('#yr').textContent=new Date().getFullYear();
+RM?$('#arrive').remove():setTimeout(()=>$('#arrive').remove(),1500);
+let W=innerWidth,H=innerHeight;
+
+/* ---- neon grid ---- */
+const gc=$('#grid'),gx=gc.getContext('2d');let off=0;
+const stars=Array.from({length:80},()=>[Math.random(),Math.random()*.55,Math.random()*1.4+.3,Math.random()*6]);
+const gsize=()=>{const d=Math.min(devicePixelRatio||1,1.5);gc.width=gc.clientWidth*d;gc.height=gc.clientHeight*d;gx.setTransform(d,0,0,d,0,0)};
+function grid(ts){const w=W,h=H,hz=h*.6;off=RM?0:(off+.6)%40;gx.clearRect(0,0,w,h);
+  for(const s of stars){gx.fillStyle=`rgba(227,200,255,${.35+.35*Math.sin(ts/700+s[3])})`;gx.beginPath();gx.arc(s[0]*w,s[1]*h,s[2],0,7);gx.fill()}
+  const g=gx.createLinearGradient(0,hz-90,0,hz+10);g.addColorStop(0,'rgba(139,46,255,0)');g.addColorStop(1,'rgba(139,46,255,.45)');gx.fillStyle=g;gx.fillRect(0,hz-90,w,100);gx.lineWidth=1.2;
+  for(let i=-24;i<=24;i++){gx.strokeStyle=`rgba(184,107,255,${.55-Math.abs(i)/60})`;gx.beginPath();gx.moveTo(w/2+i*14,hz);gx.lineTo(w/2+i*Math.max(60,w/8),h);gx.stroke()}
+  for(let j=0;j<16;j++){const z=(j*40+off)/640,y=hz+(h-hz)*z*z;gx.strokeStyle=`rgba(184,107,255,${.15+z*.7})`;gx.beginPath();gx.moveTo(0,y);gx.lineTo(w,y);gx.stroke()}
+  gx.fillStyle='rgba(227,200,255,.9)';gx.fillRect(0,hz-1,w,2)}
+function rings(i,cx,cy,far){[['#ffd23a',0],['#ff7fb0',.05],['#fff',.1]].forEach(([c,o])=>{const q=ez(seg(i,o,o+.8));if(q>0){gx.fillStyle=c;gx.beginPath();gx.arc(cx,cy,q*far,0,7);gx.fill()}})}
+
+/* ---- the parking lot ---- */
+const DW=[8,4,1.12,[['2','L',0,0,3],['3','U',3,0,2],['7','R',4,0,2],['1','R',6,0,2],['5','L',0,1,2],['4','D',2,1,2],['6','D',4,1,3],['8','R',5,1,3],['10','L',0,2,2],['9','U',3,2,2],['7','R',5,2,2],['2','L',0,3,3],['8','R',5,3,3]],[3,0,2,4,7,1,8,11,10,9,12,5,6]];
+const DM=[5,6,1.02,[['2','L',0,0,3],['1','R',3,0,2],['5','L',0,1,2],['3','U',2,1,2],['7','R',3,1,2],['10','L',0,2,2],['6','D',3,2,3],['9','U',4,2,2],['4','D',0,3,2],['3','U',1,3,2],['4','D',2,3,2],['9','U',4,4,2],['2','L',0,5,3]],[1,0,4,2,3,5,7,12,8,11,10,9,6]];
+const lot=$('#lot');let cars=[],mob=null;
+function mkLot(){const m=W<H*.95,[nx,ny,tf,L,ord]=m?DM:DW,u=Math.min((W*.94)/(nx+.75),(H-150)/(ny*.86+.9),150);
+  lot.style.cssText=`--u:${u}px;--nx:${nx};--ny:${ny};--tf:${tf}`;if(m===mob){place();return}mob=m;cars.forEach(c=>c.e.remove());
+  cars=L.map(([id,d,x,y,n],i)=>{const e=document.createElement('div');e.className='cr';e.setAttribute('aria-hidden','true');e.innerHTML=`<img src="${P}t_${id}.webp" alt="">`+(i%3===0?'<span class="lab hk">Honk!</span>':'');lot.append(e);return{e,id,d,x,y,n,k:ord.indexOf(i)}});place()}
+function place(){const u=parseFloat(lot.style.getPropertyValue('--u'));for(const c of cars){const [w,h]=META['t_'+c.id],v=c.d==='U'||c.d==='D',s=u/170,cx=(c.x+(v?.5:c.n/2)+.15)*u,cy=(c.y+(v?c.n/2:.5)+.17)*u*.86;
+  c.e.style.width=w*s+'px';c.e.style.left=cx-w*s/2+'px';c.e.style.top=cy-h*s/2+(v?u*.03:0)+'px';c.e.style.zIndex=10+c.y*2+(v?c.n:1)}}
+
+/* ---- pets: walk line and dressing up ---- */
+const petH=n=>`<div class="pt" style="--d:${(Math.random()*.4).toFixed(2)}s"><div class="bb"><img src="${P}p_${n}.webp" alt=""></div></div>`;
+$('#walk').innerHTML=['redp_2','penguin_1','cat_2','bunny_2','unicorn_3','pig_3','panda_2','axolotl_2','redp_1','penguin_3'].map(petH).join('');
+const DR=['redp','cat','penguin','unicorn','pig','axolotl','bunny','panda'],dimg=$('#dimg'),look={redp:1};let cur='redp';
+$('#pick').innerHTML=DR.map(n=>`<button type="button" data-n="${n}" aria-pressed="${n===cur}" aria-label="${{redp:'Red panda',cat:'Kitten',penguin:'Baby penguin',unicorn:'Baby unicorn',pig:'Piglet',axolotl:'Axolotl',bunny:'Bunny',panda:'Baby panda'}[n]}"><img src="${P}p_${n}.webp" alt="" loading="lazy"></button>`).join('');
+const scl=n=>{const [,h]=META[n],b=META['p_'+cur][1];return h/Math.max(b,...[1,2,3].map(i=>META[`p_${cur}_${i}`][1]))};
+function wear(fx){const l=look[cur]||0,n='p_'+cur+(l?'_'+l:'');dimg.src=P+n+'.webp';dimg.style.height=scl(n)*100+'%';dimg.style.marginTop='';$('#dp').style.display='flex';$('#dp').style.alignItems='flex-end';
+  if(!fx)return;dimg.classList.remove('jmp');void dimg.offsetWidth;dimg.classList.add('jmp');if(RM)return;
+  for(let i=0;i<5;i++){const h=document.createElement('span');h.className='ht';h.textContent='♥';h.style.cssText=`left:${50+(i-2)*6}%;bottom:48%;--x:${(i-2)*46}px;--r:${(i-2)*14}deg;animation-delay:${i*.05}s`;$('#show').append(h);setTimeout(()=>h.remove(),1100)}}
+$('#dp').addEventListener('click',()=>{look[cur]=((look[cur]||0)+1)%4;wear(1)});
+$('#pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.n;if(look[cur]==null)look[cur]=1;$$('#pick button').forEach(q=>q.setAttribute('aria-pressed',q===b));wear(1)});
+wear();
+
+/* ---- snow and fireflies ---- */
+const dots=(id,n,f)=>{$(id).innerHTML=Array.from({length:n},(_,i)=>{const s=f(i);return`<i style="left:${Math.random()*112}%;${s}"></i>`}).join('')};
+dots('#sn',34,()=>{const s=4+Math.random()*9;return`top:0;width:${s}px;height:${s}px;--t:${5+Math.random()*6}s;--e:-${Math.random()*9}s`});
+dots('#ff',18,()=>`top:${30+Math.random()*45}%;width:6px;height:6px;--t:${1.6+Math.random()*2}s;--e:-${Math.random()*3}s`);
+
+/* ---- scroll scenes ---- */
+const S=['#s1','#s2','#s3','#s4'].map(q=>{const e=$(q);return{e,st:e.querySelector('.stage'),p:0,t:0,top:0,len:1,vis:true}});
+const wd0=$('#w0'),c0=$('#c0'),beam=$('#beam'),gl=$('#gl'),st1=$('#st1'),nav=$('#nav'),neon=$('#neon'),dn=$('#dn'),clouds=$$('.cl'),tw0=$('#tw0'),rd0=$('#rd0'),roll=$('#roll'),ttl=$('#ttl');
+const lt=$$('#cj span'),lb=lt.map(e=>e.firstElementChild),pb=$$('#ph b'),bp=$$('#brow .pt'),bs=bp.map(e=>+e.style.getPropertyValue('--s')),walk=$('#walk'),sub=$('.sub'),trk=$('#trk'),wds=$$('.wd'),sk=$$('.sk'),nm=$$('.wn'),rd4=$('#rd4'),c4=$('#c4'),o1=$('#o1'),o2=$('#o2'),sn=$('#sn'),ff=$('#ff');
+let tops=[],em=100,walkW=0,trkW=1,wx=[],goT=0,cw0=200,cw4=200,ow=[200,200],tw=600;
+function measure(){W=innerWidth;H=st1.clientHeight;for(const s of S){s.top=s.e.getBoundingClientRect().top+scrollY;s.len=s.e.offsetHeight-s.st.clientHeight}
+  gsize();mkLot();em=parseFloat(getComputedStyle(ttl).fontSize);const c=document.createElement('canvas').getContext('2d');c.font=`700 ${em}px Fredoka`;const f=c.measureText('x'),box=lt.map(e=>e.offsetLeft),o=$('#cj').offsetTop,lh=em*.95,base=o+(lh-(f.fontBoundingBoxAscent+f.fontBoundingBoxDescent))/2+f.fontBoundingBoxAscent;
+  tops=lt.map((e,i)=>({x:box[i]+$('#cj').offsetLeft,w:e.offsetWidth,y:base-c.measureText(e.textContent).actualBoundingBoxAscent-em*.05}));
+  walkW=walk.scrollWidth;trkW=trk.scrollWidth;wx=wds.map(e=>e.offsetLeft+e.offsetWidth/2);cw0=c0.offsetWidth;cw4=c4.offsetWidth;ow=[o1.offsetWidth,o2.offsetWidth];tw=ttl.offsetWidth}
+const topAt=x=>{let a=tops[0],b=tops[tops.length-1];if(x<=a.x)return a.y;for(let i=0;i<tops.length;i++){const t=tops[i];if(x<t.x+t.w)return x<t.x?lerp(tops[i-1].y,t.y,(x-tops[i-1].x-tops[i-1].w)/(t.x-tops[i-1].x-tops[i-1].w||1)):t.y}return b.y};
+function s1(p,ts){
+  const far=Math.hypot(W,H)*1.05,i=seg(p,.3,.62);
+  if(i<.9)grid(ts);
+  const out=seg(p,.06,.34);gl.style.transform=`translate(-50%,-50%) scale(${1+ez(out)*.5})`;gl.style.opacity=1-seg(p,.14,.33);dn.style.opacity=1-seg(p,0,.06);dn.style.pointerEvents=p<.06?'':'none';
+  /* the car drives in, stops, then leaves */
+  const mid=W/2-cw0/2,a=ez(seg(p,.05,.3)),b=seg(p,.5,.72),x=lerp(-cw0*1.6,mid,a)+(W-mid+cw0)*b*b;
+  c0.style.transform=`translate(${x}px,${-Math.abs(Math.sin(p*95))*5}px) rotate(${b?-4*Math.sin(b*3):a<1&&a>.85?(a-.85)*30:0}deg)`;c0.style.visibility=p>.72?'hidden':'';beam.style.opacity=(1-seg(p,.3,.42))*.95;
+  const cx=x+cw0/2>W?W/2:mid+cw0/2,cy=H-(H*.16);
+  if(i>0&&i<.9)rings(i,cx,cy,far);
+  const wr=ez(seg(i,.14,.94));wd0.style.clipPath=wr>=1?'none':`circle(${wr*far}px at ${cx}px ${cy}px)`;wd0.style.visibility=wr<=0?'hidden':'';
+  neon.style.visibility=wr>=1?'hidden':'';
+  const q=seg(p,.32,1);clouds.forEach(e=>e.style.transform=`translateX(${(1-q)*W*.3*e.dataset.k}px)`);tw0.firstElementChild.style.transform=`translateX(calc(-50% + ${(.5-q)*W*.3}px))`;rd0.style.transform=`translateX(${-(p*900%96)}px)`;
+  const go=p>.56;if(go!==st1.classList.contains('go')){st1.classList.toggle('go',go);goT=ts}
+  ttl.style.transform=`translateX(-50%) translateY(${-seg(p,.96,1)*20}px)`;
+  /* the red car rolls over the letters */
+  const T=RM?-1:((ts-goT)/1000-2.1)%7.5,k=go?seg(T,0,3.4):0,w=tw,rw=em*.86,X=lerp(-W*.6,w+W*.5,k),on=k>0&&k<1;
+  roll.style.opacity=on?1:0;
+  if(on){const f=topAt(X+rw*.8),r=topAt(X+rw*.2),dx=X<-rw||X>w?0:1,h=rw*META.c_red[1]/META.c_red[0];roll._y=lerp(roll._y??r,(f+r)/2,.2);roll._r=lerp(roll._r||0,dx*Math.atan2(f-r,rw*.6)*57,.16);roll.style.transform=`translate(${X}px,${roll._y-h}px) rotate(${roll._r}deg)`}
+  lb.forEach((e,n)=>{const c=tops[n]?tops[n].x+tops[n].w/2:0,d=on?Math.exp(-(((X+rw/2-c)/(em*.42))**2)):0,id=RM?0:Math.sin(ts/420+n*.8)*.012;e.style.transform=`translateY(${id*em}px) scale(${1+d*.1},${1-d*.13})`});
+}
+function s2(p){const n=cars.length,q=seg(p,.06,.84)*(n+1.4);for(const c of cars){const k=cl((q-c.k)/2.2),e=k*k,back=k>0&&k<.18?-Math.sin(k/.18*Math.PI)*.07:0,d=(e*1.25+back)*Math.max(W,H),[x,y]={L:[-d,0],R:[d,0],U:[0,-d],D:[0,d]}[c.d];
+  c.e.style.transform=`translate(${x}px,${y}px)`;c.e.style.visibility=k>=1?'hidden':'';c.e.classList.toggle('on',k>.02&&k<.45)}}
+function s3(p,ts){bp.forEach((e,i)=>{const k=seg(p,.13+bs[i]*1.2,.3+bs[i]*1.2),b=k<=0?0:k>=1?1:1+Math.pow(2,-8*k)*Math.sin((k*8-.75)*2.09);e.style.transform=`translateY(${lerp(95,0,b)}%) scale(${lerp(.3,1,cl(b))})`;e.style.opacity=k>0?1:0});
+  pb.forEach((e,i)=>{const k=seg(p,i*.03,.14+i*.03),b=ez(k);e.style.transform=`translateY(${(1-b)*.5}em) scale(${.6+.4*b}) rotate(${(1-b)*(i%2?14:-14)+(RM?0:Math.sin(ts/500+i)*1.6)}deg)`});
+  sub.style.opacity=seg(p,.18,.24);sub.style.transform=`translateY(${(1-seg(p,.18,.24))*30}px)`;
+  walk.style.transform=`translateX(${lerp(-walkW-20,W+20,seg(p,.12,1))}px)`}
+function s4(p,ts){const k=seg(p,.02,.98),x=k*(trkW-W),c=x+W/2;trk.style.transform=`translateX(${-x}px)`;rd4.style.transform=`translateX(${-(x%96)}px)`;
+  let f=0;for(let i=0;i<4;i++)f+=seg(c,wx[i]+(wx[i+1]-wx[i])*.36,wx[i]+(wx[i+1]-wx[i])*.64);
+  sk.forEach((e,i)=>e.style.opacity=i?cl(f-i+1):1);nm.forEach((e,i)=>{const d=f-i,a=cl(1-Math.abs(d)*2.4);e.style.opacity=a;e.style.visibility=a?'':'hidden';e.style.transform=`translateX(${-d*W*.7}px) scale(${.7+.3*a})`});
+  sn.classList.toggle('on',Math.abs(f-3)<.55);ff.classList.toggle('on',f>3.5);
+  const cw=cw4,hop=Math.abs(Math.sin(x/90))*7;c4.style.transform=`translate(${lerp(-W*.36,W*.1,k)-cw*.3}px,${-hop}px) rotate(${Math.sin(x/90)*1.3}deg)`;
+  const oc=(e,s,ph,n)=>{const q=((ts/1000*s+ph+x/W*.35)%1.6);e.style.transform=`translateX(${lerp(W+50,-ow[n]-60,q/1.1)}px) scaleX(-1)`};oc(o1,.16,.3,0);oc(o2,.21,1.1,1)}
+const F=[s1,s2,s3,s4];
+let pt=0;
+function frame(ts){const y=scrollY,gk=1-Math.exp(-Math.min(60,ts-pt)/165);pt=ts;S.forEach((s,i)=>{s.t=cl((y-s.top)/s.len);const v=y>s.top-H*1.05&&y<s.top+s.len+H*1.05;if(v!==s.vis){s.vis=v;s.e.classList.toggle('off',!v)}
+    if(!v){s.p=s.t;return}s.p+=(s.t-s.p)*(RM?1:gk);if(Math.abs(s.t-s.p)<.00008)s.p=s.t;F[i](s.p,ts)});
+  const jam=S[0].p>.47&&y<S[3].top+S[3].len+H-60;nav.classList.toggle('jam',jam);nav.classList.toggle('nite',jam&&S[3].p>.8);requestAnimationFrame(frame)}
+addEventListener('load',()=>setTimeout(()=>$$('.stage img').reduce((q,m)=>q.then(()=>{m.loading='eager';return m.decode().catch(()=>{})}),Promise.resolve()),400));
+measure();S.forEach((s,i)=>{s.p=cl((scrollY-s.top)/s.len);F[i](s.p,0)});requestAnimationFrame(frame);
+let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw||matchMedia('(pointer:fine)').matches){lw=innerWidth;measure()}});addEventListener('load',measure);document.fonts&&document.fonts.ready.then(measure);
+
+/* ---- links ---- */
+$$('.ar button').forEach(b=>b.addEventListener('click',()=>{const r=$('#shots');r.scrollBy({left:b.dataset.s*(r.firstElementChild.offsetWidth+16),behavior:RM?'auto':'smooth'})}));
+}
+</script>
+</body>
+</html>
